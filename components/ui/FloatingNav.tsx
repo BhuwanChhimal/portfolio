@@ -55,7 +55,7 @@ export const FloatingNav = ({
           duration: 0.2,
         }}
         className={cn(
-          "border border-border flex max-w-fit fixed top-6 left-1/2 -translate-x-1/2 mx-0 border bg-background/80 backdrop-blur-md rounded-full shadow-sm z-[5000] px-6 py-3 items-center justify-center space-x-3",
+          "border border-border flex max-w-fit fixed top-6 left-1/2 -translate-x-1/2 mx-0 border bg-background/90 backdrop-blur-md rounded-full shadow-sm z-[5000] px-6 py-3 items-center justify-center space-x-3",
           className
         )}
       >

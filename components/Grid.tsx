@@ -4,13 +4,14 @@ import { gridItems } from '@/data'
 
 const Grid = () => {
   return (
-    <section id="about" className="py-24 border-y border-border bg-secondary/30">
+    <section id="about" className="py-24 border-y border-border bg-background">
       <div className="max-w-7xl mx-auto px-5 sm:px-10">
-        <div className="text-center mb-16">
+        <div className="text-center mb-20">
           <h2 className="section-title">About</h2>
           <p className="section-subtitle">
-            Full stack developer and technical SEO executive based in Nepal. I
-            bridge the gap between code and search visibility.
+            Full Stack Web Developer & Technical SEO Executive from Nepal. I build
+            web apps and fix the crawl, index and schema problems that stop good
+            content from ranking.
           </p>
         </div>
         <BentoGrid>

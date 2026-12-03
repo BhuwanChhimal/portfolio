@@ -7,7 +7,7 @@ export function FAQSection() {
   const [openId, setOpenId] = useState<number | null>(null);
 
   return (
-    <section className="py-24 border-y border-border">
+    <section className="py-24 border-y border-border bg-background">
       <div className="max-w-3xl mx-auto px-5 sm:px-10">
         <div className="text-center mb-16">
           <h2 className="section-title">FAQ</h2>
