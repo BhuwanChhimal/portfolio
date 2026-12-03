@@ -23,10 +23,9 @@ const RecentProjects = () => {
             >
               <div className="relative flex items-center justify-center sm:w-[570px] sm:h-[40vh] h-[30vh] w-[80vw] overflow-hidden mb-10">
                 <div
-                  className="relative w-full h-full overflow-hidden lg:rounded-3xl"
-                  style={{ backgroundColor: "#13162D" }}
+                  className="relative w-full h-full overflow-hidden lg:rounded-2xl"
                 >
-                  <img src="/bg.png" alt="bgimg" />
+                  <img src="/bg.png" alt="bgimg" className="opacity-30" />
                 </div>
                 <img
                   src={item.img}
@@ -40,9 +39,8 @@ const RecentProjects = () => {
               </h1>
 
               <p
-                className="lg:text-xl lg:font-normal font-light text-sm line-clamp-2"
+                className="lg:text-xl lg:font-normal font-light text-sm line-clamp-2 text-muted-foreground"
                 style={{
-                  color: "#BEC1DD",
                   margin: "1vh 0",
                 }}
               >
@@ -54,7 +52,7 @@ const RecentProjects = () => {
                   {item.iconLists.map((icon, index) => (
                     <div
                       key={index}
-                      className="border border-white/[.2] rounded-full bg-black lg:w-10 lg:h-10 w-8 h-8 flex justify-center items-center"
+                      className="border border-border rounded-full bg-card lg:w-10 lg:h-10 w-8 h-8 flex justify-center items-center text-foreground"
                       style={{
                         transform: `translateX(-${5 * index + 2}px)`,
                       }}
@@ -64,8 +62,8 @@ const RecentProjects = () => {
                   ))}
                 </div>
 
-                <a target="/blank" href={item.link} className="flex justify-center items-center hover:scale-105 border-2 rounded-full p-2">
-                  <p className="flex lg:text-xl md:text-xs text-sm text-purple  hover:text-violet-400">
+                <a target="/blank" href={item.link} className="flex justify-center items-center hover:scale-105 border-2 rounded-full p-2 border-border">
+                  <p className="flex lg:text-xl md:text-xs text-sm text-foreground hover:text-primary">
                      Link
                   </p>
                   <FaLocationArrow className="ms-3" color="#CBACF9" size={20}/>

@@ -6,8 +6,9 @@ import {ThemeProvider} from './provider';
 const inter = Inter({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  title: "Bhuwan's Portfolio",
-  description: "The developer you need",
+  title: "Bhuwan Chhimal — Technical SEO & Web Development",
+  description:
+    "Technical SEO specialist and full stack web developer from Nepal. Crawl, indexation, structured data, Core Web Vitals and MERN stack development.",
 };
 
 export default function RootLayout({
