@@ -20,7 +20,6 @@ export default function Home() {
     <ThemeProviderClient
       attribute="class"
       defaultTheme="light"
-      enableSystem
       disableTransitionOnChange
     >
       <main className="overflow-clip relative bg-background flex justify-center items-center flex-col mx-auto sm:px-10 px-5">
