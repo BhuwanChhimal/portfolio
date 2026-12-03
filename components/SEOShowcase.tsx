@@ -6,24 +6,22 @@ export function SEOShowcase() {
   return (
     <section id="seo" className="py-24 border-y border-border bg-secondary/30">
       <div className="max-w-7xl mx-auto px-5 sm:px-10">
-        <div className="text-center mb-16">
-          <h2 className="heading">
-            Technical <span className="text-primary">SEO</span>
-          </h2>
-          <p className="mt-4 text-lg text-muted-foreground">
+        <div className="text-center mb-20">
+          <h2 className="section-title">Technical SEO</h2>
+          <p className="section-subtitle">
             I work on the plumbing of search: crawl budget, indexation,
-            structured data, page speed and the redirects nobody wants to own.
+            structured data, page speed, and the redirects nobody wants to own.
           </p>
         </div>
 
         {/* Three Pillars */}
-        <div className="grid md:grid-cols-3 gap-8 mb-20">
+        <div className="grid md:grid-cols-3 gap-8 mb-24">
           {seoPillars.map((pillar) => (
             <div
               key={pillar.id}
-              className="p-8 rounded-2xl border border-border bg-card hover:shadow-sm transition-shadow"
+              className="card-base"
             >
-              <h3 className="text-xl font-semibold mb-3 text-foreground">
+              <h3 className="text-xl font-semibold mb-4 text-foreground">
                 {pillar.title}
               </h3>
               <p className="text-sm text-muted-foreground leading-relaxed">
@@ -34,9 +32,9 @@ export function SEOShowcase() {
         </div>
 
         {/* Case Studies */}
-        <div className="text-center mb-10">
-          <h2 className="text-2xl font-semibold mb-2 text-foreground">
-            Selected work
+        <div className="text-center mb-12">
+          <h2 className="text-3xl font-semibold text-foreground tracking-tight mb-2">
+            Case studies
           </h2>
           <p className="text-sm text-muted-foreground">
             Real technical SEO fixes with measurable results
@@ -46,26 +44,26 @@ export function SEOShowcase() {
           {seoCaseStudies.map((study) => (
             <div
               key={study.id}
-              className="p-6 rounded-2xl border border-border bg-card hover:shadow-sm transition-shadow flex flex-col h-full"
+              className="card-base flex flex-col h-full"
             >
-              <div className="mb-4">
+              <div className="mb-6">
                 <img
                   src={study.img}
                   alt={study.title}
-                  className="w-full h-32 object-cover rounded-xl mb-4 opacity-60 hover:opacity-100 transition-opacity"
+                  className="w-full h-40 object-cover rounded-lg opacity-70 hover:opacity-100 transition-opacity duration-300"
                 />
               </div>
-              <h4 className="font-semibold text-base mb-2 text-foreground">
+              <h4 className="font-semibold text-base mb-3 text-foreground leading-tight line-clamp-2">
                 {study.title}
               </h4>
-              <p className="text-sm text-muted-foreground mb-4 flex-1 leading-relaxed">
+              <p className="text-sm text-muted-foreground mb-6 leading-relaxed flex-1">
                 {study.problem}
               </p>
-              <div className="flex gap-2 mb-4">
+              <div className="flex flex-wrap gap-2">
                 {study.tags.map((tag) => (
                   <span
                     key={tag}
-                    className="text-[10px] uppercase tracking-wider px-2 py-1 rounded bg-muted text-muted-foreground"
+                    className="text-[10px] font-medium uppercase tracking-wider px-3 py-1 rounded border border-border bg-background text-muted-foreground"
                   >
                     {tag}
                   </span>

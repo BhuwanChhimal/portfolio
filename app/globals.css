@@ -5,13 +5,13 @@
 @layer base {
   :root {
     --background: 0 0% 100%;
-    --foreground: 222.2 84% 4.9%;
+    --foreground: 222.2 47.4% 11.2%;
 
     --card: 0 0% 100%;
-    --card-foreground: 222.2 84% 4.9%;
+    --card-foreground: 222.2 47.4% 11.2%;
 
     --popover: 0 0% 100%;
-    --popover-foreground: 222.2 84% 4.9%;
+    --popover-foreground: 222.2 47.4% 11.2%;
 
     --primary: 222.2 47.4% 11.2%;
     --primary-foreground: 210 40% 98%;
@@ -30,19 +30,19 @@
 
     --border: 214.3 31.8% 91.4%;
     --input: 214.3 31.8% 91.4%;
-    --ring: 222.2 84% 4.9%;
+    --ring: 222.2 47.4% 11.2%;
 
-    --radius: 0.75rem;
+    --radius: 0.5rem;
   }
 
   .dark {
-    --background: 222.2 84% 4.9%;
+    --background: 222.2 47.4% 11.2%;
     --foreground: 210 40% 98%;
 
-    --card: 222.2 84% 4.9%;
+    --card: 222.2 47.4% 11.2%;
     --card-foreground: 210 40% 98%;
 
-    --popover: 222.2 84% 4.9%;
+    --popover: 222.2 47.4% 11.2%;
     --popover-foreground: 210 40% 98%;
 
     --primary: 210 40% 98%;
@@ -70,6 +70,9 @@
   * {
     @apply border-border !scroll-smooth;
   }
+  html {
+    @apply antialiased;
+  }
   body {
     @apply bg-background text-foreground;
     font-feature-settings: "rlig" 1, "calt" 1;
@@ -81,14 +84,18 @@
 
 @layer utilities {
   .heading {
-    @apply font-semibold text-3xl md:text-4xl tracking-tight text-center;
+    @apply font-semibold text-3xl md:text-4xl tracking-tight text-foreground;
   }
 
-  .soft-gradient {
-    background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+  .section-title {
+    @apply font-semibold text-3xl md:text-4xl tracking-tight text-foreground mb-2;
   }
 
-  .soft-gradient-dark {
-    background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+  .section-subtitle {
+    @apply text-sm text-muted-foreground leading-relaxed max-w-2xl mx-auto text-center mb-16;
+  }
+
+  .card-base {
+    @apply rounded-xl border border-border bg-card p-8 hover:shadow-sm transition-all duration-200;
   }
 }

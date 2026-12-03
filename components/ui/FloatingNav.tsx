@@ -25,7 +25,6 @@ export const FloatingNav = ({
   const [visible, setVisible] = useState(false);
 
   useMotionValueEvent(scrollYProgress, "change", (current) => {
-    // Check if current is not undefined and is a number
     if (typeof current === "number") {
       let direction = current! - scrollYProgress.getPrevious()!;
 
@@ -56,7 +55,7 @@ export const FloatingNav = ({
           duration: 0.2,
         }}
         className={cn(
-          "border-border flex max-w-fit fixed top-10 inset-x-0 mx-auto border bg-background/80 backdrop-blur-md rounded-full shadow-sm z-[5000] px-10 py-5 items-center justify-center space-x-4",
+          "border border-border flex max-w-fit fixed top-6 left-1/2 -translate-x-1/2 mx-0 border bg-background/80 backdrop-blur-md rounded-full shadow-sm z-[5000] px-6 py-3 items-center justify-center space-x-3",
           className
         )}
       >
@@ -65,11 +64,12 @@ export const FloatingNav = ({
             key={`link=${idx}`}
             href={navItem.link}
             className={cn(
-              "relative items-center flex space-x-1 text-muted-foreground hover:text-foreground dark:text-muted-foreground/80 dark:hover:text-foreground"
+              "relative items-center flex space-x-1 text-sm font-medium transition-colors",
+              "text-muted-foreground hover:text-foreground dark:text-muted-foreground/80 dark:hover:text-foreground"
             )}
           >
             <span className="block sm:hidden">{navItem.icon}</span>
-            <span className="text-sm !cursor-pointer">{navItem.name}</span>
+            <span className="!cursor-pointer">{navItem.name}</span>
           </Link>
         ))}
       </motion.div>

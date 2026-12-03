@@ -19,7 +19,7 @@ export default function Home() {
   return (
     <ThemeProviderClient
       attribute="class"
-      defaultTheme="dark"
+      defaultTheme="light"
       enableSystem
       disableTransitionOnChange
     >

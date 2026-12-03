@@ -29,8 +29,9 @@ const config = {
       colors: {
         black: {
           DEFAULT: "#000",
-          100: "#f8fafc",
-          200: "rgba(15, 23, 42, 0.08)",
+          50: "#f8fafc",
+          100: "#f1f5f9",
+          200: "#e2e8f0",
           300: "rgba(255, 255, 255, 0.125)",
         },
         white: {
@@ -38,10 +39,19 @@ const config = {
           100: "#f1f5f9",
           200: "#e2e8f0",
         },
-        blue: {
-          100: "#E4ECFF",
+        slate: {
+          50: "#f8fafc",
+          100: "#f1f5f9",
+          200: "#e2e8f0",
+          300: "#cbd5e1",
+          400: "#94a3b8",
+          500: "#64748b",
+          600: "#475569",
+          700: "#334155",
+          800: "#1e293b",
+          900: "#0f172a",
+          950: "#020617",
         },
-        purple: "#8b5cf6",
         border: "hsl(var(--border))",
         input: "hsl(var(--input))",
         ring: "hsl(var(--ring))",
@@ -80,6 +90,9 @@ const config = {
         lg: "var(--radius)",
         md: "calc(var(--radius) - 2px)",
         sm: "calc(var(--radius) - 4px)",
+      },
+      fontFamily: {
+        sans: ['var(--font-inter)', 'sans-serif'],
       },
       keyframes: {
         "accordion-down": {
