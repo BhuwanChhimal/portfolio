@@ -11,7 +11,7 @@ export function FAQSection() {
   return (
     <section
       id="faq"
-      className="scroll-mt-24 border-y border-border bg-secondary/40 py-20 md:py-24"
+      className="scroll-mt-24 border-y border-border bg-background py-20 md:py-24"
     >
       <div className="mx-auto max-w-3xl px-5 sm:px-10">
         <div className="mb-12 text-center">

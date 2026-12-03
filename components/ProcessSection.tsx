@@ -7,14 +7,15 @@ export function ProcessSection() {
   return (
     <section
       id="process"
-      className="scroll-mt-24 border-y border-border bg-secondary/40 py-20 md:py-24"
+      className="scroll-mt-24 border-y border-border bg-background py-20 md:py-24"
     >
       <div className="mx-auto max-w-7xl px-5 sm:px-10">
         <div className="mb-14 text-center">
           <p className="section-kicker">Process</p>
           <h2 className="section-title mt-2">A repeatable method</h2>
           <p className="section-subtitle">
-            Every fix is diagnosed, prioritised and measured — not just claimed.
+            Every fix gets diagnosed, prioritised and measured. Nothing is
+            claimed without the numbers to back it.
           </p>
         </div>
 

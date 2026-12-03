@@ -7,21 +7,21 @@ const steps = [
     order: "01",
     title: "Planning & strategy",
     description:
-      "We map out your goals, audience and requirements — site structure, navigation and content.",
+      "We start with your goals, audience and requirements: site structure, navigation and content.",
     Icon: FiTarget,
   },
   {
     order: "02",
     title: "Build & iterate",
     description:
-      "From the first sketch to polished code, I keep you updated with clear, regular communication.",
+      "Short rounds with visible progress. You see the build as it happens, not a big reveal at the end.",
     Icon: FiCode,
   },
   {
     order: "03",
     title: "Launch & handover",
     description:
-      "I ship it, verify everything works, and hand over clean documentation so nothing gets lost.",
+      "I ship it, check the live version, and leave documentation so nothing depends on me being around.",
     Icon: FiSend,
   },
 ];
@@ -30,7 +30,7 @@ const Approach = () => {
   return (
     <section
       id="approach"
-      className="scroll-mt-24 border-y border-border bg-background py-20 md:py-24"
+      className="scroll-mt-24 border-y border-border bg-secondary/40 py-20 md:py-24"
     >
       <div className="mx-auto max-w-7xl px-5 sm:px-10">
         <div className="mb-14 text-center">

@@ -8,6 +8,8 @@ import RecentProjects from "@/components/RecentProjects";
 import { FloatingNav } from "@/components/ui/FloatingNav";
 import { navItems } from "@/data";
 import { SEOShowcase } from "@/components/SEOShowcase";
+import { SearchSystem } from "@/components/SearchSystem";
+import { ToolsSection } from "@/components/ToolsSection";
 import { ProcessSection } from "@/components/ProcessSection";
 import { FAQSection } from "@/components/FAQSection";
 
@@ -31,6 +33,8 @@ export default function Home() {
         <Grid />
         <RecentProjects />
         <SEOShowcase />
+        <SearchSystem />
+        <ToolsSection />
         <ProcessSection />
         <Approach />
         <FAQSection />

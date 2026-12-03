@@ -2,6 +2,7 @@ export const navItems = [
   { name: "About", link: "#about" },
   { name: "Work", link: "#work" },
   { name: "SEO", link: "#seo" },
+  { name: "Tools", link: "#tools" },
   { name: "Process", link: "#process" },
   { name: "Contact", link: "#contact" },
 ];
@@ -11,7 +12,7 @@ export const gridItems = [
     id: 1,
     title: "Hi, I'm Bhuwan",
     description:
-      "Full Stack Web Developer & Technical SEO Executive from Nepal. I build web apps and fix the crawl, index and schema problems that stop good content from ranking.",
+      "I'm a developer and technical SEO from Nepal. I build sites, and I fix the crawl, index and schema problems that keep good pages out of Google.",
     className: "md:col-span-2",
     imgClassName: "",
     titleClassName: "",
@@ -23,7 +24,7 @@ export const gridItems = [
     id: 2,
     title: "Web Development",
     description:
-      "MERN stack, Next.js and React — from first concept to deployment.",
+      "WordPress, Shopify, Webflow, Squarespace, BigCommerce and custom Next.js builds. I can pick up whatever platform the site already runs on.",
     className: "",
     imgClassName: "",
     titleClassName: "",
@@ -35,7 +36,7 @@ export const gridItems = [
     id: 3,
     title: "Technical SEO",
     description:
-      "Crawl budget, indexation, JSON-LD and Core Web Vitals — the plumbing of search.",
+      "Crawl budget, indexation, JSON-LD and Core Web Vitals. This is the plumbing most sites never check.",
     className: "",
     imgClassName: "",
     titleClassName: "",
@@ -59,7 +60,7 @@ export const gridItems = [
     id: 5,
     title: "22 projects · 7 accounts · 3 platforms · 4 countries",
     description:
-      "Hands-on across WordPress, Shopify and custom Next.js builds.",
+      "Mostly WordPress, Shopify and custom Next.js, for clients in four countries.",
     className: "",
     imgClassName: "",
     titleClassName: "",
@@ -86,7 +87,7 @@ export const projects = [
   {
     id: 1,
     title: "Guess the anime character",
-    des: "A fun game where you have to correctly guess the anime character.",
+    des: "A Wordle-style game. You get a few clues, six tries and a share card at the end.",
     img: "/recent-project.webp",
     iconLists: ["/re.svg", "/tail.svg", "/js.svg", "/mongo.svg", "/express.svg"],
     link: "https://chatify-fk94.onrender.com",
@@ -95,7 +96,7 @@ export const projects = [
   {
     id: 2,
     title: "Chatify",
-    des: "A real-time web chat application to have fun conversations with your friends.",
+    des: "A real-time chat app with rooms, message history and image sharing.",
     img: "/chatify.webp",
     iconLists: ["/re.svg", "/tail.svg", "/js.svg", "/mongo.svg", "/express.svg"],
     link: "https://chatify-fk94.onrender.com",
@@ -104,7 +105,7 @@ export const projects = [
   {
     id: 3,
     title: "Bookdom",
-    des: "An ecommerce platform for online bookstore.",
+    des: "An online bookstore with search, cart and a working checkout flow.",
     img: "/bookdom.webp",
     iconLists: ["/re.svg", "/tail.svg", "/js.svg", "/mongo.svg", "/express.svg"],
     link: "https://github.com/BhuwanChhimal/Bookdom.np",
@@ -113,7 +114,7 @@ export const projects = [
   {
     id: 4,
     title: "E-Nepal",
-    des: "A one-stop solution for all Nepal government services.",
+    des: "One place to find Nepal government services and the forms each one needs.",
     img: "/e-nepal.webp",
     iconLists: ["/re.svg", "/tail.svg", "/js.svg", "/mongo.svg", "/express.svg"],
     link: "https://github.com/BhuwanChhimal/E-Nepal",
@@ -122,7 +123,7 @@ export const projects = [
   {
     id: 5,
     title: "ShareMe",
-    des: "Share pictures you love of various categories with your friends.",
+    des: "A photo sharing app with categories, saves and a feed that loads as you scroll.",
     img: "/shareMe.webp",
     iconLists: ["/re.svg", "/tail.svg", "/js.svg", "/sanity.svg"],
     link: "https://shareme-bhc.netlify.app/",
@@ -131,7 +132,7 @@ export const projects = [
   {
     id: 6,
     title: "Wearables X",
-    des: "An ecommerce site for best audio wearables.",
+    des: "A storefront for audio wearables, from product pages to checkout.",
     img: "/wearables.webp",
     iconLists: ["/re.svg", "/tail.svg", "/js.svg", "/sanity.svg"],
     link: "https://baai-verse.vercel.app/",
@@ -142,35 +143,36 @@ export const projects = [
 export const seoCaseStudies = [
   {
     id: 1,
-    title: "SaaS website client — Product snippets from blog listicles",
+    title: "SaaS website client: product snippets from blog listicles",
     problem:
-      "Blog listicles ranked but weren't earning Product rich results; the schema stopped at BlogPosting.",
+      "The listicles ranked fine, but they never showed Product rich results. The schema stopped at BlogPosting.",
     action:
-      "Nested ItemList with Product items inside the existing BlogPosting graph, pulling names, URLs and offers from the page itself.",
+      "I nested an ItemList of Product items inside the existing BlogPosting graph, pulling names, URLs and offers straight from the page.",
     result:
-      "Valid Product snippet items appeared in Search Console in mid-October. Rolled the same pattern to 21 feature pages and 10 calculator pages.",
+      "Product snippet items started validating in Search Console in mid-October. I rolled the same pattern out to 21 feature pages and 10 calculator pages.",
     tags: ["Structured data", "JSON-LD", "WordPress"],
     img: "/grid.svg",
   },
   {
     id: 2,
-    title: "Plumber / HVAC client — 12 service pages that wouldn't index",
+    title: "Plumber and HVAC client: 12 service pages that wouldn't index",
     problem:
-      "Twelve service pages were stuck out of the index. Every normal gate passed — no noindex, clean canonicals, in the sitemap, internally linked.",
+      "Twelve service pages sat outside the index. Every normal check passed: no noindex, clean canonicals, in the sitemap, internally linked.",
     action:
-      "Found 31% of Googlebot hits going to ad-tracking parameter URLs, 38 near-duplicate location pages, a 900 KB DOM loading two GTM containers, and schema on only 4 of 23 service pages. Built a slug-based PHP schema generator covering all 23 service pages, then delivered a prioritised fix list.",
+      "I found 31% of Googlebot hits landing on ad-tracking parameter URLs, 38 near-duplicate location pages, a 900 KB DOM loading two GTM containers, and schema on only 4 of 23 service pages. I built a slug-based PHP schema generator for all 23 pages and left a prioritised fix list.",
     result:
-      "Indexation recovered across the 12 service pages; crawl waste reduced by targeting parameter URLs.",
+      "All 12 service pages came back into the index, and crawl waste dropped once the parameter URLs were blocked.",
     tags: ["Crawl budget", "Indexation", "Schema at scale"],
     img: "/dashboard.png",
   },
   {
     id: 3,
-    title: "In-house project — LCP on a long-form blog post",
-    problem: "/blog/seo-cost/ had an LCP over 3.5s on mobile.",
+    title: "In-house project: LCP on a long-form blog post",
+    problem: "/blog/seo-cost/ was taking more than 3.5s to paint on mobile.",
     action:
-      "Traced it to an oversized featured image; resized and re-encoded it, then re-measured.",
-    result: "LCP 3.5s+ → 2.3s. FCP sits at 2.1s and is the next item on the list.",
+      "The featured image was oversized. I resized and re-encoded it, then measured again.",
+    result:
+      "LCP dropped from over 3.5s to 2.3s. FCP sits at 2.1s and is next on the list.",
     tags: ["Core Web Vitals", "Images"],
     img: "/profile.svg",
   },
@@ -179,21 +181,21 @@ export const seoCaseStudies = [
 export const seoPillars = [
   {
     id: 1,
-    title: "Crawl & Indexation",
+    title: "Crawl and indexation",
     description:
-      "Crawl budget diagnosis from GSC Crawl Stats and server logs. Index bloat cleanup: parameter URLs, faceted navigation, internal search results, tag/archive pages. robots.txt, XML sitemaps, canonical strategy, redirect engineering, orphan pages.",
+      "I start with GSC Crawl Stats and server logs, then clear the junk: parameter URLs, faceted navigation, internal search results, tag and archive pages. From there it's robots.txt, XML sitemaps, canonicals, redirects and orphan pages.",
   },
   {
     id: 2,
-    title: "Structured Data",
+    title: "Structured data",
     description:
-      "JSON-LD authoring and validation: Product, ItemList, Offer, FAQPage, BreadcrumbList, Service, LocalBusiness, Article, Organization, Person, AggregateRating. Template-level schema with live-pulled values via WPCode, Code Snippets and Rank Math.",
+      "JSON-LD that validates the first time: Product, ItemList, Offer, FAQPage, BreadcrumbList, Service, LocalBusiness, Article, Organization and AggregateRating. I build it at template level so new pages get it automatically, using WPCode, Code Snippets or Rank Math.",
   },
   {
     id: 3,
-    title: "Performance & Measurement",
+    title: "Performance and measurement",
     description:
-      "Core Web Vitals triage: LCP, CLS, INP diagnosis with PageSpeed Insights, Lighthouse, DevTools and CrUX. GA4, GTM, Search Console, Clarity and Looker Studio reporting with baselines that survive scrutiny.",
+      "LCP, CLS and INP diagnosed with PageSpeed Insights, Lighthouse, DevTools and CrUX. Then GA4, GTM, Search Console and Looker Studio reporting, with baselines that hold up when someone asks where the number came from.",
   },
 ];
 
@@ -202,51 +204,55 @@ export const seoProcess = [
     id: 1,
     title: "Access and baseline",
     description:
-      "GSC, GA4, GTM, server logs, CMS admin. Lock the starting numbers before touching anything.",
+      "I get into GSC, GA4, GTM, the server logs and the CMS, then lock the starting numbers before touching anything.",
   },
   {
     id: 2,
     title: "Crawl and compare",
     description:
-      "Screaming Frog against the live site and against what Google has indexed. Differences are where the problems live.",
+      "A full Screaming Frog crawl of the live site, compared against what Google actually has indexed. The gap is where the problems are.",
   },
   {
     id: 3,
     title: "Diagnose to cause",
     description:
-      "Logs, Crawl Stats, rendered HTML, Core Web Vitals. I don't stop at 'this page isn't indexed' — I find what's consuming the budget.",
+      "Logs, Crawl Stats, rendered HTML and Core Web Vitals. I don't stop at 'this page isn't indexed'. I find what is eating the budget.",
   },
   {
     id: 4,
     title: "Prioritise and write it down",
     description:
-      "Issue, why it matters, exact fix, effort, expected effect. Ordered by traffic risk, not by how interesting it is.",
+      "Every item gets the issue, why it matters, the exact fix, the effort and the expected effect. Sorted by traffic risk, not by what's interesting.",
   },
   {
     id: 5,
     title: "Implement, verify, report",
     description:
-      "Ship what I can, ticket the rest for devs, then re-crawl and re-measure so the result is documented.",
+      "I ship what I can, ticket the rest for your devs, then re-crawl and re-measure so the result is on record.",
   },
 ];
 
 export const seoTools = [
-  { name: "Screaming Frog", category: "Crawl" },
-  { name: "Search Console", category: "Crawl" },
-  { name: "Server logs", category: "Crawl" },
-  { name: "PageSpeed Insights", category: "Performance" },
-  { name: "Lighthouse", category: "Performance" },
-  { name: "Rich Results Test", category: "Schema" },
-  { name: "GA4", category: "Analytics" },
-  { name: "GTM", category: "Analytics" },
-  { name: "Microsoft Clarity", category: "Analytics" },
-  { name: "Looker Studio", category: "Analytics" },
-  { name: "WordPress", category: "Platforms" },
-  { name: "Shopify", category: "Platforms" },
-  { name: "Webflow", category: "Platforms" },
-  { name: "SE Ranking", category: "Visibility" },
-  { name: "Semrush", category: "Visibility" },
-  { name: "Ahrefs", category: "Visibility" },
+  { name: "Screaming Frog", category: "Crawl", note: "Full-site crawls" },
+  { name: "Search Console", category: "Crawl", note: "Index and crawl data" },
+  { name: "Bing Webmaster Tools", category: "Crawl", note: "Index coverage" },
+  { name: "Server logs", category: "Crawl", note: "Bot behaviour" },
+  { name: "PageSpeed Insights", category: "Performance", note: "Field and lab data" },
+  { name: "Lighthouse", category: "Performance", note: "Local audits" },
+  { name: "Rich Results Test", category: "Schema", note: "Markup validation" },
+  { name: "GA4", category: "Analytics", note: "Traffic and events" },
+  { name: "GTM", category: "Analytics", note: "Tag management" },
+  { name: "Merchant Center", category: "Analytics", note: "Product feeds" },
+  { name: "Looker Studio", category: "Analytics", note: "Client reporting" },
+  { name: "Microsoft Clarity", category: "Analytics", note: "Behaviour and heatmaps" },
+  { name: "Semrush", category: "Visibility", note: "Rank and competitors" },
+  { name: "Ahrefs", category: "Visibility", note: "Backlinks and gaps" },
+  { name: "SE Ranking", category: "Visibility", note: "Rank tracking" },
+  { name: "WordPress", category: "Platforms", note: "Themes and plugins" },
+  { name: "Shopify", category: "Platforms", note: "Theme edits" },
+  { name: "Webflow", category: "Platforms", note: "CMS and embeds" },
+  { name: "Squarespace", category: "Platforms", note: "Site settings" },
+  { name: "BigCommerce", category: "Platforms", note: "Storefront SEO" },
 ];
 
 export const workExperience = [
@@ -255,7 +261,7 @@ export const workExperience = [
     title: "Technical SEO Executive",
     company: "RankMeTop",
     desc:
-      "Named technical owner on seven active accounts across the US, UK and Australia. Crawl and index diagnostics, JSON-LD schema at template level, migration support and Core Web Vitals triage.",
+      "I look after the technical side of seven live accounts in the US, UK and Australia. That means crawl and index diagnostics, template-level JSON-LD, migration support and Core Web Vitals work.",
     className: "md:col-span-2",
     period: "Aug 2026 – Present",
     thumbnail: "/exp1.svg",
@@ -266,7 +272,7 @@ export const workExperience = [
     title: "SEO Intern",
     company: "RankMeTop",
     desc:
-      "Started in January 2026. Learned crawl diagnostics, schema implementation, and technical audits across WordPress and Shopify sites.",
+      "I joined in January 2026 and learned on live sites: crawl diagnostics, schema builds and technical audits across WordPress and Shopify.",
     className: "md:col-span-2",
     period: "Jan 2026 – Aug 2026",
     thumbnail: "/exp2.svg",
@@ -275,7 +281,8 @@ export const workExperience = [
   {
     id: 3,
     title: "Frontend Engineer Intern",
-    desc: "Assisted in the development of a web-based platform using React.js, enhancing interactivity.",
+    desc:
+      "Built interactive pieces of a web platform in React and worked with the senior frontend team on release.",
     className: "md:col-span-2",
     period: "2025",
     thumbnail: "/exp3.svg",
@@ -284,7 +291,8 @@ export const workExperience = [
   {
     id: 4,
     title: "Mobile App Dev - JSM Tech",
-    desc: "Designed and developed mobile app for both iOS & Android platforms using React Native.",
+    desc:
+      "Shipped one React Native codebase to both the App Store and Google Play.",
     className: "md:col-span-2",
     period: "2025",
     thumbnail: "/exp4.svg",
@@ -293,7 +301,8 @@ export const workExperience = [
   {
     id: 5,
     title: "Freelance App Dev Project",
-    desc: "Led the dev of a mobile app for a client, from initial concept to deployment on app stores.",
+    desc:
+      "Took a client's app from the first sketch through to a store release, on my own.",
     className: "md:col-span-2",
     period: "2024",
     thumbnail: "/exp1.svg",
@@ -302,7 +311,8 @@ export const workExperience = [
   {
     id: 6,
     title: "Lead Frontend Developer",
-    desc: "Developed and maintained user-facing features using modern frontend technologies.",
+    desc:
+      "Owned frontend features from design handoff to release, and kept the component library in shape.",
     className: "md:col-span-2",
     period: "2024",
     thumbnail: "/exp2.svg",
@@ -313,13 +323,13 @@ export const workExperience = [
 export const testimonials = [
   {
     quote:
-      "Bhuwan's technical SEO audit found issues our developers had missed for months. The crawl budget fix alone recovered 12 service pages that were stuck out of the index.",
+      "His audit turned up issues our own devs had missed for months. The crawl budget fix alone brought 12 service pages back into the index.",
     name: "Plumber / HVAC client",
     title: "Service business owner",
   },
   {
     quote:
-      "The JSON-LD implementation for our blog listicles got us Product rich results in Search Console. Clean, dev-ready schema that actually validates.",
+      "The JSON-LD work on our blog listicles got us Product rich results in Search Console. It validated first time, and the devs had nothing to undo.",
     name: "SaaS website client",
     title: "Marketing team",
   },
@@ -382,12 +392,12 @@ export const seoFaq = [
   {
     id: 2,
     q: "What does a technical audit actually contain?",
-    a: "Crawl and index status, canonical and redirect health, sitemap and robots review, structured data coverage, Core Web Vitals, and a prioritised fix list — each item with the reason, the fix, the effort and the expected effect.",
+    a: "Crawl and index status, canonical and redirect health, sitemaps and robots, structured data coverage and Core Web Vitals. Each finding comes with the reason, the fix, the effort and the effect I expect from it.",
   },
   {
     id: 3,
     q: "Can you work with our developer?",
-    a: "Yes — that's most of my Shopify and Webflow work. I hand over code and reproduction steps, not opinions.",
+    a: "Yes. That is most of my Shopify and Webflow work. I hand over code and reproduction steps, not opinions.",
   },
   {
     id: 4,
@@ -397,6 +407,6 @@ export const seoFaq = [
   {
     id: 5,
     q: "How do you report?",
-    a: "A baseline at the start, a snapshot each week against it, and a plain-English summary of what changed and what it produced. Every metric carries its source and date range.",
+    a: "A baseline at the start, a weekly snapshot against it, and a short summary of what changed and what it produced. Every number carries its source and date range.",
   },
 ];

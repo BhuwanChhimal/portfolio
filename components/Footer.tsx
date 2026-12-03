@@ -34,7 +34,7 @@ const Footer = () => {
           Let&apos;s build something that ranks.
         </h2>
         <p className="mx-auto mt-4 max-w-xl text-base leading-relaxed text-slate-600">
-          Web development or technical SEO — tell me what&apos;s broken and
+          Building a site or fixing one? Tell me what&apos;s broken and
           I&apos;ll tell you how I&apos;d fix it.
         </p>
 

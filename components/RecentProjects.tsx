@@ -15,8 +15,8 @@ const RecentProjects = () => {
           <p className="section-kicker">Selected work</p>
           <h2 className="section-title mt-2">Things I&apos;ve built</h2>
           <p className="section-subtitle">
-            A small selection of web applications built with the MERN stack and
-            Next.js.
+            A small selection of things I&apos;ve built, mostly React and
+            Next.js apps.
           </p>
         </div>
 

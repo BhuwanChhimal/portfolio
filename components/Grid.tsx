@@ -13,8 +13,8 @@ const Grid = () => {
           <p className="section-kicker">About</p>
           <h2 className="section-title mt-2">Developer and SEO, in one pair of hands</h2>
           <p className="section-subtitle">
-            I build web applications and fix the crawl, index and schema
-            problems that stop good content from ranking.
+            I build the site and fix the search problems behind it. Most
+            projects end up needing both.
           </p>
         </div>
 

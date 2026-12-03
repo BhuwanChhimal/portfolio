@@ -58,7 +58,7 @@ export const FloatingNav = ({
               <Link
                 key={`link=${idx}`}
                 href={navItem.link}
-                className="rounded-full px-3.5 py-2 text-sm font-medium text-muted-foreground transition-colors hover:bg-accent/5 hover:text-foreground sm:px-4"
+                className="rounded-full px-2.5 py-2 text-xs font-medium text-muted-foreground transition-colors hover:bg-accent/5 hover:text-foreground sm:px-4 sm:text-sm"
               >
                 {navItem.name}
               </Link>

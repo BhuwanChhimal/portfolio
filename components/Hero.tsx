@@ -45,18 +45,16 @@ const Hero = () => {
           Available for freelance &amp; contract work
         </div>
 
-        <h1 className="text-4xl font-semibold leading-[1.08] tracking-tight text-foreground md:text-6xl lg:text-7xl">
-          I fix the crawl, index, and schema problems{" "}
-          <span className="text-accent">
-            that stop good content from ranking.
-          </span>
+        <h1 className="text-balance text-4xl font-semibold leading-[1.08] tracking-tight text-foreground md:text-6xl">
+          I fix what stops good pages from getting{" "}
+          <span className="text-accent">crawled, indexed and ranked.</span>
         </h1>
 
         <p className="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-muted-foreground md:text-xl">
-          I&apos;m Bhuwan — a Technical SEO Executive &amp; Full Stack Developer
-          from Nepal. I build fast web apps and fix the technical plumbing of
-          search: crawl budget, indexation, structured data, and Core Web
-          Vitals.
+          I&apos;m Bhuwan, a technical SEO and web developer from Nepal. I fix
+          crawl budget, indexation, structured data and Core Web Vitals. I build
+          on WordPress, Shopify, Webflow, Squarespace and BigCommerce, or
+          Next.js when the site needs something custom.
         </p>
 
         <div className="mt-10 flex flex-col items-center justify-center gap-3 sm:flex-row">

@@ -6,9 +6,9 @@ import { seoFaq } from "@/data";
 const inter = Inter({ subsets: ["latin"] });
 
 const SITE_URL = "https://bhuwanchhimal.netlify.app";
-const TITLE = "Bhuwan Chhimal — Technical SEO & Full Stack Developer";
+const TITLE = "Bhuwan Chhimal | Technical SEO & Full Stack Developer";
 const DESCRIPTION =
-  "Technical SEO specialist and full stack web developer from Nepal. Crawl and indexation diagnostics, JSON-LD schema, Core Web Vitals, and MERN stack development.";
+  "Technical SEO specialist and full stack web developer from Nepal. Crawl and indexation diagnostics, JSON-LD schema, Core Web Vitals, and builds on WordPress, Shopify, Webflow, Squarespace and BigCommerce.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -26,7 +26,9 @@ export const metadata: Metadata = {
     "JSON-LD",
     "Core Web Vitals",
     "Next.js developer",
-    "MERN stack developer",
+    "WordPress developer",
+    "Shopify SEO",
+    "Webflow SEO",
     "Bhuwan Chhimal",
   ],
   authors: [{ name: "Bhuwan Chhimal", url: SITE_URL }],
@@ -82,9 +84,11 @@ export default function RootLayout({
           "Core Web Vitals",
           "WordPress",
           "Shopify",
+          "Webflow",
+          "Squarespace",
+          "BigCommerce",
           "Next.js",
           "React",
-          "MERN Stack",
         ],
         url: `${SITE_URL}/`,
         sameAs: [
@@ -101,7 +105,7 @@ export default function RootLayout({
         "@type": "WebSite",
         "@id": `${SITE_URL}/#website`,
         url: `${SITE_URL}/`,
-        name: "Bhuwan Chhimal — Portfolio",
+        name: "Bhuwan Chhimal | Portfolio",
         publisher: { "@id": `${SITE_URL}/#person` },
         potentialAction: {
           "@type": "SearchAction",
