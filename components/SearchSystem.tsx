@@ -92,7 +92,7 @@ export function SearchSystem() {
   const ref = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({
     target: ref,
-    offset: ["start 0.85", "center 0.45"],
+    offset: ["start end", "center center"],
   });
   const progress = useSpring(scrollYProgress, {
     stiffness: 90,
