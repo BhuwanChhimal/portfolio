@@ -141,7 +141,7 @@ export const seoCaseStudies = [
     result:
       "Valid Product snippet items appeared in Search Console in mid-October. Rolled the same pattern to 21 feature pages and 10 calculator pages.",
     tags: ["Structured data", "JSON-LD", "WordPress"],
-    img: "/bookdom.webp",
+    img: "/grid.svg",
   },
   {
     id: 2,
@@ -153,7 +153,7 @@ export const seoCaseStudies = [
     result:
       "Indexation recovered across the 12 service pages; crawl waste reduced by targeting parameter URLs.",
     tags: ["Crawl budget", "Indexation", "Schema at scale"],
-    img: "/e-nepal.webp",
+    img: "/dashboard.png",
   },
   {
     id: 3,
@@ -163,7 +163,7 @@ export const seoCaseStudies = [
       "Traced it to an oversized featured image; resized and re-encoded it, then re-measured.",
     result: "LCP 3.5s+ → 2.3s. FCP sits at 2.1s and is the next item on the list.",
     tags: ["Core Web Vitals", "Images"],
-    img: "/chatify.webp",
+    img: "/profile.svg",
   },
 ];
 

@@ -8,7 +8,6 @@ import { FaLocationArrow } from "react-icons/fa6";
 import { RxDownload } from "react-icons/rx";
 import { FaCheck } from "react-icons/fa";
 import { BiLoaderAlt } from "react-icons/bi";
-import Image from "next/image";
 
 const Hero = () => {
   const resumeUrl =
@@ -27,68 +26,47 @@ const Hero = () => {
     }, 3500);
   };
   return (
-    <div className="pb-20 pt-36">
-      <div>
-        <Spotlight
-          className="-top-40 -left-10 md:-left-32 md:-top-20 h-screen"
-          fill="white"
-        />
-        <Spotlight
-          className="top-10 left-full h-[80vh] w-[50vw]"
-          fill="purple"
-        />
-        <Spotlight className="top-28 left-80 h-[80vh] w-[50vw]" fill="blue" />
-      </div>
-
-      <div className="absolute top-0 left-0 h-screen w-full dark:bg-black-100 bg-white dark:bg-grid-white/[0.04] bg-grid-black/[0.06] flex items-center justify-center">
-        <div className="absolute pointer-events-none inset-0 flex items-center justify-center dark:bg-black-100 bg-white [mask-image:radial-gradient(ellipse_at_center,transparent_20%,black)]" />
-      </div>
-
-      <div className="flex justify-center relative my-20 z-10">
-        <div className="max-w-[89vw] md:max-w-2xl lg:max-w-[60vw] flex flex-col items-center justify-center">
-          <h2 className="uppercase tracking-widest text-xs text-center text-blue-100 max-w-80 dark:text-purple-200">
+    <section id="hero" className="pb-24 pt-36 relative overflow-hidden">
+      <div className="absolute top-0 left-0 w-full h-full bg-background/80 backdrop-blur-sm" />
+      <div className="relative z-10 flex justify-center my-20">
+        <div className="max-w-[89vw] md:max-w-2xl lg:max-w-[60vw] flex flex-col items-center justify-center text-center">
+          <h2 className="uppercase tracking-widest text-xs font-medium text-primary/70 max-w-[60ch] mx-auto">
             Web Development · Technical SEO
           </h2>
-          <TextGenerateEffect
-            className="text-center md:text-5xl text-[40px] lg:text-7xl"
-            words="I fix the crawl, index and schema problems that stop good content from ranking."
-          />
-          <p className="text-center md:tracking-wider mb-6 text-sm md:text-lg lg:text-xl text-muted-foreground dark:text-muted-foreground/80">
+          <h1 className="mt-6 text-center md:text-5xl text-[40px] lg:text-7xl font-semibold text-foreground tracking-tight leading-tight">
+            <span className="block text-primary">I fix the crawl, index and schema</span>
+            <span className="block">problems that stop good content from ranking.</span>
+          </h1>
+          <p className="mt-6 text-center md:tracking-wider text-sm md:text-lg lg:text-xl text-muted-foreground max-w-[60ch] mx-auto leading-relaxed">
             I&apos;m Bhuwan, a Technical SEO Executive &amp; Full Stack Developer from Nepal.
           </p>
-          <div className="flex gap-4">
-            <a href="#work">
-              <MagicButton
-                title="See my work"
-                icon={<FaLocationArrow />}
-                position="right"
-              />
+          <div className="mt-10 flex flex-col sm:flex-row gap-4 justify-center">
+            <a href="#work" className="group relative inline-flex items-center justify-center whitespace-nowrap rounded-xl border border-border bg-background px-6 py-3 text-sm font-medium text-foreground hover:bg-secondary transition-colors">
+              <FaLocationArrow className="mr-2" size={16} /> See my work
             </a>
-            <a href={resumeUrl} download onClick={handleResumeDownload}>
-              <MagicButton
-                title={
-                  downloaded
-                    ? "Downloaded"
-                    : isDownloading
-                      ? "Downloading..."
-                      : "My Resume"
-                }
-                icon={
-                  downloaded ? (
-                    <FaCheck size={20} />
-                  ) : isDownloading ? (
-                    <BiLoaderAlt size={20} className="animate-spin" />
-                  ) : (
-                    <RxDownload size={20} />
-                  )
-                }
-                position="right"
-              />
+            <a
+              href={resumeUrl}
+              download
+              onClick={handleResumeDownload}
+              className="group relative inline-flex items-center justify-center whitespace-nowrap rounded-xl border border-border bg-background px-6 py-3 text-sm font-medium text-foreground hover:bg-secondary transition-colors"
+            >
+              {downloaded ? (
+                <FaCheck size={16} className="mr-2" />
+              ) : isDownloading ? (
+                <BiLoaderAlt size={16} className="mr-2 animate-spin" />
+              ) : (
+                <RxDownload size={16} className="mr-2" />
+              )}
+              {downloaded
+                ? "Downloaded"
+                : isDownloading
+                  ? "Downloading..."
+                  : "My Resume"}
             </a>
           </div>
         </div>
       </div>
-    </div>
+    </section>
   );
 };
 

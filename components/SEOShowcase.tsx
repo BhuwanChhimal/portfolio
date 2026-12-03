@@ -4,7 +4,7 @@ import { seoPillars, seoCaseStudies } from "@/data";
 
 export function SEOShowcase() {
   return (
-    <section id="seo" className="py-24 border-y border-border">
+    <section id="seo" className="py-24 border-y border-border bg-secondary/30">
       <div className="max-w-7xl mx-auto px-5 sm:px-10">
         <div className="text-center mb-16">
           <h2 className="heading">
@@ -23,7 +23,9 @@ export function SEOShowcase() {
               key={pillar.id}
               className="p-8 rounded-2xl border border-border bg-card hover:shadow-sm transition-shadow"
             >
-              <h3 className="text-xl font-semibold mb-3">{pillar.title}</h3>
+              <h3 className="text-xl font-semibold mb-3 text-foreground">
+                {pillar.title}
+              </h3>
               <p className="text-sm text-muted-foreground leading-relaxed">
                 {pillar.description}
               </p>
@@ -33,7 +35,9 @@ export function SEOShowcase() {
 
         {/* Case Studies */}
         <div className="text-center mb-10">
-          <h3 className="text-2xl font-semibold mb-2">Selected work</h3>
+          <h2 className="text-2xl font-semibold mb-2 text-foreground">
+            Selected work
+          </h2>
           <p className="text-sm text-muted-foreground">
             Real technical SEO fixes with measurable results
           </p>
@@ -51,8 +55,10 @@ export function SEOShowcase() {
                   className="w-full h-32 object-cover rounded-xl mb-4 opacity-60 hover:opacity-100 transition-opacity"
                 />
               </div>
-              <h4 className="font-semibold text-base mb-2">{study.title}</h4>
-              <p className="text-sm text-muted-foreground mb-4 flex-1">
+              <h4 className="font-semibold text-base mb-2 text-foreground">
+                {study.title}
+              </h4>
+              <p className="text-sm text-muted-foreground mb-4 flex-1 leading-relaxed">
                 {study.problem}
               </p>
               <div className="flex gap-2 mb-4">
