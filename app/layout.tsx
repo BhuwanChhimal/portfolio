@@ -1,18 +1,57 @@
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import "./globals.css";
+import { seoFaq } from "@/data";
 
 const inter = Inter({ subsets: ["latin"] });
 
+const SITE_URL = "https://bhuwanchhimal.netlify.app";
+const TITLE = "Bhuwan Chhimal — Technical SEO & Full Stack Developer";
+const DESCRIPTION =
+  "Technical SEO specialist and full stack web developer from Nepal. Crawl and indexation diagnostics, JSON-LD schema, Core Web Vitals, and MERN stack development.";
+
 export const metadata: Metadata = {
-  title: "Bhuwan Chhimal — Technical SEO & Web Development",
-  description:
-    "Technical SEO specialist and full stack web developer from Nepal. Crawl, indexation, structured data, Core Web Vitals and MERN stack development.",
+  metadataBase: new URL(SITE_URL),
+  title: {
+    default: TITLE,
+    template: "%s | Bhuwan Chhimal",
+  },
+  description: DESCRIPTION,
+  keywords: [
+    "technical SEO",
+    "technical SEO specialist Nepal",
+    "crawl budget",
+    "indexation",
+    "structured data",
+    "JSON-LD",
+    "Core Web Vitals",
+    "Next.js developer",
+    "MERN stack developer",
+    "Bhuwan Chhimal",
+  ],
+  authors: [{ name: "Bhuwan Chhimal", url: SITE_URL }],
+  creator: "Bhuwan Chhimal",
+  alternates: { canonical: "/" },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: { index: true, follow: true },
+  },
   openGraph: {
-    title: "Bhuwan Chhimal — Technical SEO & Web Development",
-    description:
-      "Technical SEO specialist and full stack web developer from Nepal. Crawl, indexation, structured data, Core Web Vitals and MERN stack development.",
     type: "profile",
+    url: "/",
+    siteName: "Bhuwan Chhimal",
+    title: TITLE,
+    description: DESCRIPTION,
+    locale: "en_US",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: TITLE,
+    description: DESCRIPTION,
+  },
+  other: {
+    "color-scheme": "light",
   },
 };
 
@@ -26,12 +65,12 @@ export default function RootLayout({
     "@graph": [
       {
         "@type": "Person",
-        "@id": "https://bhuwanchhimal.com/#person",
+        "@id": `${SITE_URL}/#person`,
         name: "Bhuwan Chhimal",
         jobTitle: "Technical SEO Executive & Full Stack Developer",
         worksFor: {
           "@type": "Organization",
-          "@id": "https://bhuwanchhimal.com/#organization",
+          "@id": `${SITE_URL}/#organization`,
           name: "RankMeTop",
         },
         knowsAbout: [
@@ -47,7 +86,7 @@ export default function RootLayout({
           "React",
           "MERN Stack",
         ],
-        url: "https://bhuwanchhimal.com/",
+        url: `${SITE_URL}/`,
         sameAs: [
           "https://github.com/BhuwanChhimal",
           "https://www.linkedin.com/in/bhuwan-chhimal-552872261/",
@@ -55,20 +94,27 @@ export default function RootLayout({
       },
       {
         "@type": "Organization",
-        "@id": "https://bhuwanchhimal.com/#organization",
+        "@id": `${SITE_URL}/#organization`,
         name: "RankMeTop",
-        url: "https://bhuwanchhimal.com/",
       },
       {
         "@type": "WebSite",
-        "@id": "https://bhuwanchhimal.com/#website",
-        url: "https://bhuwanchhimal.com/",
+        "@id": `${SITE_URL}/#website`,
+        url: `${SITE_URL}/`,
         name: "Bhuwan Chhimal — Portfolio",
+        publisher: { "@id": `${SITE_URL}/#person` },
         potentialAction: {
           "@type": "SearchAction",
-          target: "https://bhuwanchhimal.com/?q={search_query}",
+          target: `${SITE_URL}/?q={search_query}`,
           "query-input": "required name=search_query",
         },
+      },
+      {
+        "@type": "ProfilePage",
+        "@id": `${SITE_URL}/#profilepage`,
+        url: `${SITE_URL}/`,
+        name: TITLE,
+        mainEntity: { "@id": `${SITE_URL}/#person` },
       },
       {
         "@type": "BreadcrumbList",
@@ -77,36 +123,27 @@ export default function RootLayout({
             "@type": "ListItem",
             position: 1,
             name: "Home",
-            item: "https://bhuwanchhimal.com/",
+            item: `${SITE_URL}/`,
           },
         ],
       },
       {
         "@type": "FAQPage",
-        mainEntity: [
-          {
-            "@type": "Question",
-            name: "Do you implement, or only audit?",
-            acceptedAnswer: {
-              "@type": "Answer",
-              text: "Both. On WordPress I ship changes myself through WPCode, Code Snippets and Rank Math. On Shopify I edit theme files where access allows. Where it's a dev-team build, I write the ticket with the exact code and verify the deploy.",
-            },
+        "@id": `${SITE_URL}/#faq`,
+        mainEntity: seoFaq.map((faq) => ({
+          "@type": "Question",
+          name: faq.q,
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: faq.a,
           },
-          {
-            "@type": "Question",
-            name: "What does a technical audit actually contain?",
-            acceptedAnswer: {
-              "@type": "Answer",
-              text: "Crawl and index status, canonical and redirect health, sitemap and robots review, structured data coverage, Core Web Vitals, and a prioritised fix list — each item with the reason, the fix, the effort and the expected effect.",
-            },
-          },
-        ],
+        })),
       },
     ],
   };
 
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
       <body className={inter.className}>
         <script
           type="application/ld+json"

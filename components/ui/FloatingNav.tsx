@@ -21,58 +21,51 @@ export const FloatingNav = ({
   className?: string;
 }) => {
   const { scrollYProgress } = useScroll();
-
-  const [visible, setVisible] = useState(false);
+  const [visible, setVisible] = useState(true);
 
   useMotionValueEvent(scrollYProgress, "change", (current) => {
-    if (typeof current === "number") {
-      let direction = current! - scrollYProgress.getPrevious()!;
+    if (typeof current !== "number") return;
 
-      if (scrollYProgress.get() < 0.05) {
-        setVisible(false);
-      } else {
-        if (direction < 0) {
-          setVisible(true);
-        } else {
-          setVisible(false);
-        }
-      }
+    const previous = scrollYProgress.getPrevious() ?? 0;
+    const direction = current - previous;
+
+    if (scrollYProgress.get() < 0.02) {
+      setVisible(true);
+    } else {
+      setVisible(direction < 0);
     }
   });
 
   return (
-    <AnimatePresence mode="wait">
-      <motion.div
-        initial={{
-          opacity: 1,
-          y: -100,
-        }}
-        animate={{
-          y: visible ? 0 : -100,
-          opacity: visible ? 1 : 0,
-        }}
-        transition={{
-          duration: 0.2,
-        }}
-        className={cn(
-          "border border-border flex max-w-fit fixed top-6 left-1/2 -translate-x-1/2 mx-0 border bg-background/90 backdrop-blur-md rounded-full shadow-sm z-[5000] px-6 py-3 items-center justify-center space-x-3",
-          className
-        )}
-      >
-        {navItems.map((navItem: any, idx: number) => (
-          <Link
-            key={`link=${idx}`}
-            href={navItem.link}
-            className={cn(
-              "relative items-center flex space-x-1 text-sm font-medium transition-colors",
-              "text-muted-foreground hover:text-foreground dark:text-muted-foreground/80 dark:hover:text-foreground"
-            )}
+    <AnimatePresence>
+      {visible && (
+        // Full-width fixed wrapper handles the centering, so the motion
+        // transform on the pill can't knock it off-centre.
+        <div
+          className={cn(
+            "pointer-events-none fixed inset-x-0 top-5 z-[5000] flex justify-center px-4",
+            className
+          )}
+        >
+          <motion.nav
+            initial={{ y: -24, opacity: 0 }}
+            animate={{ y: 0, opacity: 1 }}
+            exit={{ y: -24, opacity: 0 }}
+            transition={{ duration: 0.2 }}
+            className="pointer-events-auto flex items-center gap-1 rounded-full border border-border bg-white/85 px-2 py-1.5 shadow-[0_8px_30px_rgba(15,23,42,0.08)] backdrop-blur-md"
           >
-            <span className="block sm:hidden">{navItem.icon}</span>
-            <span className="!cursor-pointer">{navItem.name}</span>
-          </Link>
-        ))}
-      </motion.div>
+            {navItems.map((navItem, idx) => (
+              <Link
+                key={`link=${idx}`}
+                href={navItem.link}
+                className="rounded-full px-3.5 py-2 text-sm font-medium text-muted-foreground transition-colors hover:bg-accent/5 hover:text-foreground sm:px-4"
+              >
+                {navItem.name}
+              </Link>
+            ))}
+          </motion.nav>
+        </div>
+      )}
     </AnimatePresence>
   );
 };

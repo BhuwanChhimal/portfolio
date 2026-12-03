@@ -1,45 +1,81 @@
-import { FaLocationArrow } from "react-icons/fa6";
+import {
+  FiArrowUpRight,
+  FiGithub,
+  FiLinkedin,
+  FiMail,
+} from "react-icons/fi";
 
-import { socialMedia } from "@/data";
-import MagicButton from "./ui/MagicButton";
-import Image from "next/image";
+const socials = [
+  {
+    name: "GitHub",
+    href: "https://github.com/BhuwanChhimal",
+    Icon: FiGithub,
+  },
+  {
+    name: "LinkedIn",
+    href: "https://www.linkedin.com/in/bhuwan-chhimal-552872261/",
+    Icon: FiLinkedin,
+  },
+];
 
 const Footer = () => {
   return (
-    <footer className="py-16 border-t border-border bg-background" id="contact">
-      <div className="max-w-7xl mx-auto px-5 sm:px-10">
-        <div className="flex flex-col items-center text-center mb-12">
-          <h2 className="section-title lg:max-w-[45vw]">
-            Ready to take <span className="text-primary">your</span> digital
-            presence to the next level?
-          </h2>
-          <p className="mt-4 text-lg text-muted-foreground leading-relaxed">
-            Web development or technical SEO — reach out today and let&apos;s
-            discuss how I can help you achieve your goals.
-          </p>
-          <a href="mailto: bhuwanchhimal@gmail.com" className="mt-8 block">
-            <MagicButton
-              title="Let's get in touch"
-              icon={<FaLocationArrow />}
-              position="right"
-            />
+    <footer
+      id="contact"
+      className="relative scroll-mt-24 overflow-hidden border-t border-border bg-background"
+    >
+      <div aria-hidden className="pointer-events-none absolute inset-0">
+        <div className="absolute left-1/2 top-0 h-72 w-[700px] -translate-x-1/2 rounded-full bg-accent/10 blur-[110px]" />
+      </div>
+
+      <div className="relative mx-auto max-w-4xl px-5 py-20 text-center sm:px-10">
+        <p className="section-kicker">Contact</p>
+        <h2 className="mt-3 text-3xl font-semibold tracking-tight text-foreground md:text-4xl">
+          Let&apos;s build something that ranks.
+        </h2>
+        <p className="mx-auto mt-4 max-w-xl text-base leading-relaxed text-slate-600">
+          Web development or technical SEO — tell me what&apos;s broken and
+          I&apos;ll tell you how I&apos;d fix it.
+        </p>
+
+        <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
+          <a
+            href="mailto:bhuwanchhimal@gmail.com"
+            className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-accent px-7 py-3.5 text-sm font-medium text-accent-foreground shadow-sm transition-all duration-200 hover:bg-accent/90 hover:shadow-md sm:w-auto"
+          >
+            <FiMail size={16} />
+            Email me
+          </a>
+          <a
+            href="https://www.linkedin.com/in/bhuwan-chhimal-552872261/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-border bg-white px-7 py-3.5 text-sm font-medium text-foreground transition-colors duration-200 hover:border-accent/40 hover:bg-accent/5 sm:w-auto"
+          >
+            Connect on LinkedIn
+            <FiArrowUpRight size={15} />
           </a>
         </div>
-        <div className="flex md:flex-row flex-col justify-between items-center pt-12 border-t border-border">
-          <p className="md:text-base text-sm text-muted-foreground">
-            Copyright © {new Date().getFullYear()} Bhuwan Chhimal
+      </div>
+
+      <div className="relative border-t border-border">
+        <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 px-5 py-6 sm:flex-row sm:px-10">
+          <p className="text-sm text-muted-foreground">
+            © {new Date().getFullYear()} Bhuwan Chhimal. Built with Next.js.
           </p>
 
-          <div className="flex items-center md:gap-4 gap-6 mt-6 md:mt-0">
-            {socialMedia.map((info) => (
-              <div
-                key={info.id}
-                className="w-10 h-10 cursor-pointer flex justify-center items-center rounded-lg border border-border bg-background hover:bg-secondary transition-colors"
+          <div className="flex items-center gap-2">
+            {socials.map(({ name, href, Icon }) => (
+              <a
+                key={name}
+                href={href}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={name}
+                className="flex h-9 w-9 items-center justify-center rounded-lg border border-border bg-background text-muted-foreground transition-colors duration-200 hover:border-accent/40 hover:bg-accent/5 hover:text-accent"
               >
-                <a href={info.link} target="_blank" rel="noopener noreferrer">
-                  <Image src={info.img} alt={info.name} width={20} height={20} />
-                </a>
-              </div>
+                <Icon size={17} />
+              </a>
             ))}
           </div>
         </div>

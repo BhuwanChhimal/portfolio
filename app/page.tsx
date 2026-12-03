@@ -1,4 +1,5 @@
 import dynamic from "next/dynamic";
+
 import Approach from "@/components/Approach";
 import Footer from "@/components/Footer";
 import Grid from "@/components/Grid";
@@ -20,20 +21,20 @@ export default function Home() {
     <ThemeProviderClient
       attribute="class"
       defaultTheme="light"
+      forcedTheme="light"
       disableTransitionOnChange
     >
-      <main className="overflow-clip relative bg-background flex justify-center items-center flex-col mx-auto sm:px-10 px-5">
-        <div className="max-w-7xl w-full">
-          <FloatingNav navItems={navItems} />
-          <Hero />
-          <Grid />
-          <RecentProjects />
-          <SEOShowcase />
-          <ProcessSection />
-          <Approach />
-          <FAQSection />
-          <Footer />
-        </div>
+      <FloatingNav navItems={navItems} />
+
+      <main className="relative flex flex-col bg-background">
+        <Hero />
+        <Grid />
+        <RecentProjects />
+        <SEOShowcase />
+        <ProcessSection />
+        <Approach />
+        <FAQSection />
+        <Footer />
       </main>
     </ThemeProviderClient>
   );

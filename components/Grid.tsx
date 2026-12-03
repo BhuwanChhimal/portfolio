@@ -1,38 +1,56 @@
-import React from 'react'
-import { BentoGrid, BentoGridItem } from './ui/BentoGrid'
-import { gridItems } from '@/data'
+import React from "react";
+import { BentoGrid, BentoGridItem } from "./ui/BentoGrid";
+import { gridItems } from "@/data";
 
 const Grid = () => {
   return (
-    <section id="about" className="py-24 border-y border-border bg-background">
-      <div className="max-w-7xl mx-auto px-5 sm:px-10">
-        <div className="text-center mb-20">
-          <h2 className="section-title">About</h2>
+    <section
+      id="about"
+      className="scroll-mt-24 border-y border-border bg-background py-20 md:py-24"
+    >
+      <div className="mx-auto max-w-7xl px-5 sm:px-10">
+        <div className="mb-14 text-center">
+          <p className="section-kicker">About</p>
+          <h2 className="section-title mt-2">Developer and SEO, in one pair of hands</h2>
           <p className="section-subtitle">
-            Full Stack Web Developer & Technical SEO Executive from Nepal. I build
-            web apps and fix the crawl, index and schema problems that stop good
-            content from ranking.
+            I build web applications and fix the crawl, index and schema
+            problems that stop good content from ranking.
           </p>
         </div>
+
         <BentoGrid>
-            {gridItems.map(({id,title,description,className, img, imgClassName, titleClassName, spareImg })=> (
-                <BentoGridItem
-                    id={id}
-                    key={id}
-                    title={title}
-                    description={description}
-                    className={className}
-                    img={img}
-                    imgClassName={imgClassName}
-                    titleClassName={titleClassName}
-                    spareImg={spareImg}
-                />
-              )  
-            )}
+          {gridItems.map(
+            ({
+              id,
+              title,
+              description,
+              className,
+              img,
+              imgClassName,
+              titleClassName,
+              icon,
+              href,
+              accent,
+            }) => (
+              <BentoGridItem
+                id={id}
+                key={id}
+                title={title}
+                description={description}
+                className={className}
+                img={img}
+                imgClassName={imgClassName}
+                titleClassName={titleClassName}
+                icon={icon}
+                href={href}
+                accent={accent}
+              />
+            )
+          )}
         </BentoGrid>
       </div>
     </section>
-  )
-}
+  );
+};
 
-export default Grid
+export default Grid;

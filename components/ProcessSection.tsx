@@ -1,56 +1,42 @@
 "use client";
 
 import { seoProcess } from "@/data";
+import { cn } from "@/utils/cn";
 
 export function ProcessSection() {
   return (
-    <section id="process" className="py-24 border-y border-border bg-background">
-      <div className="max-w-7xl mx-auto px-5 sm:px-10">
-        <div className="text-center mb-20">
-          <h2 className="section-title">My process</h2>
+    <section
+      id="process"
+      className="scroll-mt-24 border-y border-border bg-secondary/40 py-20 md:py-24"
+    >
+      <div className="mx-auto max-w-7xl px-5 sm:px-10">
+        <div className="mb-14 text-center">
+          <p className="section-kicker">Process</p>
+          <h2 className="section-title mt-2">A repeatable method</h2>
           <p className="section-subtitle">
-            A repeatable method so every fix is provable, not just claimed.
+            Every fix is diagnosed, prioritised and measured — not just claimed.
           </p>
         </div>
 
-        {/* Top row: 3 items */}
-        <div className="grid md:grid-cols-3 gap-6 mb-10">
-          {seoProcess.slice(0, 3).map((step) => (
+        {/* 3 cards on the first row, 2 wider cards on the second */}
+        <div className="grid gap-5 md:grid-cols-6">
+          {seoProcess.map((step, index) => (
             <div
               key={step.id}
-              className="card-base flex flex-col"
+              className={cn(
+                "card-base card-hover flex flex-col",
+                index < 3 ? "md:col-span-2" : "md:col-span-3"
+              )}
             >
-              <div className="flex items-center gap-3 mb-6">
-                <div className="w-8 h-8 rounded-lg border border-border bg-background flex items-center justify-center text-sm font-medium text-primary">
-                  {step.id}
-                </div>
-                <h3 className="font-semibold text-base text-foreground">
+              <div className="mb-5 flex items-center gap-3">
+                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-accent/10 text-sm font-semibold text-accent">
+                  {String(step.id).padStart(2, "0")}
+                </span>
+                <h3 className="text-base font-semibold leading-snug text-foreground">
                   {step.title}
                 </h3>
               </div>
-              <p className="text-sm text-muted-foreground leading-relaxed">
-                {step.description}
-              </p>
-            </div>
-          ))}
-        </div>
-
-        {/* Bottom row: 2 items centered */}
-        <div className="grid md:grid-cols-2 lg:grid-cols-2 gap-6 max-w-3xl mx-auto">
-          {seoProcess.slice(3).map((step) => (
-            <div
-              key={step.id}
-              className="card-base flex flex-col"
-            >
-              <div className="flex items-center gap-3 mb-6">
-                <div className="w-8 h-8 rounded-lg border border-border bg-background flex items-center justify-center text-sm font-medium text-primary">
-                  {step.id}
-                </div>
-                <h3 className="font-semibold text-base text-foreground">
-                  {step.title}
-                </h3>
-              </div>
-              <p className="text-sm text-muted-foreground leading-relaxed">
+              <p className="text-sm leading-relaxed text-muted-foreground">
                 {step.description}
               </p>
             </div>

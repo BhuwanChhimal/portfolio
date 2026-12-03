@@ -1,65 +1,69 @@
 "use client";
 
-import { FaLocationArrow } from "react-icons/fa6";
+import { FiArrowUpRight } from "react-icons/fi";
 
 import { projects } from "@/data";
 
 const RecentProjects = () => {
   return (
-    <section id="work" className="py-24 border-y border-border">
-      <div className="max-w-7xl mx-auto px-5 sm:px-10">
-        <div className="text-center mb-16">
-          <h2 className="section-title">Selected work</h2>
+    <section
+      id="work"
+      className="scroll-mt-24 border-y border-border bg-background py-20 md:py-24"
+    >
+      <div className="mx-auto max-w-7xl px-5 sm:px-10">
+        <div className="mb-14 text-center">
+          <p className="section-kicker">Selected work</p>
+          <h2 className="section-title mt-2">Things I&apos;ve built</h2>
           <p className="section-subtitle">
-            A small selection of web applications I&apos;ve built using the MERN
-            stack and Next.js.
+            A small selection of web applications built with the MERN stack and
+            Next.js.
           </p>
         </div>
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+        <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
           {projects.map((item) => (
             <div
               key={item.id}
-              className="card-base flex flex-col h-full"
+              className="group flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-card transition-all duration-200 hover:border-accent/30 hover:shadow-[0_18px_50px_-30px_rgba(79,70,229,0.45)]"
             >
-              <div className="relative h-48 rounded-lg overflow-hidden mb-6 bg-secondary">
+              <div className="relative h-44 overflow-hidden bg-secondary">
                 <img
                   src={item.img}
                   alt={item.title}
-                  className="object-cover object-center h-full w-full opacity-80 hover:opacity-100 transition-opacity duration-300"
+                  className="h-full w-full object-cover object-center transition-transform duration-500 group-hover:scale-[1.03]"
                 />
               </div>
 
-              <h3 className="font-semibold text-base mb-3 text-foreground leading-tight line-clamp-1">
-                {item.title}
-              </h3>
+              <div className="flex flex-1 flex-col p-5">
+                <h3 className="text-base font-semibold leading-tight text-foreground">
+                  {item.title}
+                </h3>
+                <p className="mt-2 flex-1 text-sm leading-relaxed text-muted-foreground">
+                  {item.des}
+                </p>
 
-              <p className="text-sm text-muted-foreground leading-relaxed mb-6 flex-1">
-                {item.des}
-              </p>
+                <div className="mt-5 flex items-center justify-between gap-3">
+                  <div className="flex -space-x-2">
+                    {item.iconLists.map((icon, index) => (
+                      <span
+                        key={index}
+                        className="flex h-8 w-8 items-center justify-center rounded-full border-2 border-card bg-background"
+                      >
+                        <img src={icon} alt="tech" className="h-4 w-4" />
+                      </span>
+                    ))}
+                  </div>
 
-              <div className="flex items-center justify-between">
-                <div className="flex items-center gap-2">
-                  {item.iconLists.map((icon, index) => (
-                    <div
-                      key={index}
-                      className="rounded-full border border-border bg-background p-1.5 flex shrink-0"
-                      style={{
-                        transform: `translateX(-${index * 8}px)`,
-                      }}
-                    >
-                      <img src={icon} alt="tech" className="w-5 h-5 p-0.5" />
-                    </div>
-                  ))}
+                  <a
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    href={item.link}
+                    className="inline-flex items-center gap-1 text-xs font-medium text-accent transition-colors hover:text-accent/80"
+                  >
+                    View project
+                    <FiArrowUpRight size={13} />
+                  </a>
                 </div>
-
-                <a
-                  target="_blank"
-                  href={item.link}
-                  className="flex items-center gap-2 rounded-lg border border-border px-3 py-2 text-xs font-medium text-foreground hover:bg-secondary transition-all duration-200"
-                >
-                  Link
-                  <FaLocationArrow className="w-3 h-3" />
-                </a>
               </div>
             </div>
           ))}
