@@ -366,22 +366,27 @@ export const socialMedia = [
 
 export const seoFaq = [
   {
+    id: 1,
     q: "Do you implement, or only audit?",
     a: "Both. On WordPress I ship changes myself through WPCode, Code Snippets and Rank Math. On Shopify I edit theme files where access allows. Where it's a dev-team build, I write the ticket with the exact code and verify the deploy.",
   },
   {
+    id: 2,
     q: "What does a technical audit actually contain?",
     a: "Crawl and index status, canonical and redirect health, sitemap and robots review, structured data coverage, Core Web Vitals, and a prioritised fix list — each item with the reason, the fix, the effort and the expected effect.",
   },
   {
+    id: 3,
     q: "Can you work with our developer?",
     a: "Yes — that's most of my Shopify and Webflow work. I hand over code and reproduction steps, not opinions.",
   },
   {
+    id: 4,
     q: "Do you do content and links?",
     a: "I stay on the technical side, but I'll flag where a technical fix is being asked to solve a content or intent problem.",
   },
   {
+    id: 5,
     q: "How do you report?",
     a: "A baseline at the start, a snapshot each week against it, and a plain-English summary of what changed and what it produced. Every metric carries its source and date range.",
   },
