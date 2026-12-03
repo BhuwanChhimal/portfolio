@@ -31,6 +31,8 @@ const Grid = () => {
               icon,
               href,
               accent,
+              tags,
+              stats,
             }) => (
               <BentoGridItem
                 id={id}
@@ -44,6 +46,8 @@ const Grid = () => {
                 icon={icon}
                 href={href}
                 accent={accent}
+                tags={tags}
+                stats={stats}
               />
             )
           )}

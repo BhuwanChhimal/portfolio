@@ -10,21 +10,21 @@ import {
 } from "framer-motion";
 
 const nodes = [
-  { label: "Crawl", sub: "Can Googlebot reach it?", x: 50, y: 8 },
-  { label: "Render", sub: "What actually loads?", x: 88, y: 28 },
-  { label: "Index", sub: "Which URLs get kept?", x: 88, y: 72 },
-  { label: "Rank", sub: "Does it match intent?", x: 50, y: 92 },
-  { label: "Click", sub: "Does the snippet earn it?", x: 12, y: 72 },
-  { label: "Measure", sub: "Did the fix work?", x: 12, y: 28 },
+  { label: "Crawl", sub: "Can Googlebot reach it?", x: 50, y: 10 },
+  { label: "Render", sub: "What actually loads?", x: 84.6, y: 30 },
+  { label: "Index", sub: "Which URLs get kept?", x: 84.6, y: 70 },
+  { label: "Rank", sub: "Does it match intent?", x: 50, y: 90 },
+  { label: "Click", sub: "Does the snippet earn it?", x: 15.4, y: 70 },
+  { label: "Measure", sub: "Did the fix work?", x: 15.4, y: 30 },
 ];
 
 const branches = [
-  { x: 50, y: 8 },
-  { x: 88, y: 28 },
-  { x: 88, y: 72 },
-  { x: 50, y: 92 },
-  { x: 12, y: 72 },
-  { x: 12, y: 28 },
+  { x: 50, y: 10 },
+  { x: 84.6, y: 30 },
+  { x: 84.6, y: 70 },
+  { x: 50, y: 90 },
+  { x: 15.4, y: 70 },
+  { x: 15.4, y: 30 },
 ];
 
 function Branch({
@@ -75,7 +75,7 @@ function Node({
       style={{ left: `${node.x}%`, top: `${node.y}%` }}
     >
       <motion.div style={{ y, scale }} className="text-center">
-        <div className="w-[88px] rounded-xl border border-border bg-white px-2 py-2 shadow-[0_10px_30px_-18px_rgba(15,23,42,0.35)] sm:w-[132px] sm:px-3 sm:py-2.5">
+        <div className="w-[84px] rounded-xl border border-border bg-white px-2 py-2 shadow-[0_10px_30px_-18px_rgba(15,23,42,0.35)] sm:w-[128px] sm:px-3 sm:py-2.5">
           <p className="text-[11px] font-semibold text-foreground sm:text-sm">
             {node.label}
           </p>
@@ -120,7 +120,7 @@ export function SearchSystem() {
 
         <div
           ref={ref}
-          className="relative mx-auto aspect-[4/3] w-full max-w-4xl sm:aspect-[16/10]"
+          className="relative mx-auto aspect-square w-full max-w-[680px]"
         >
           <svg
             aria-hidden
@@ -129,7 +129,14 @@ export function SearchSystem() {
             preserveAspectRatio="none"
           >
             <defs>
-              <linearGradient id="branchGradient" x1="0" y1="0" x2="1" y2="1">
+              <linearGradient
+                id="branchGradient"
+                gradientUnits="userSpaceOnUse"
+                x1="0"
+                y1="0"
+                x2="100"
+                y2="100"
+              >
                 <stop offset="0%" stopColor="#6366f1" stopOpacity="0.55" />
                 <stop offset="100%" stopColor="#a5b4fc" stopOpacity="0.9" />
               </linearGradient>

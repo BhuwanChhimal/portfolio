@@ -1,52 +1,28 @@
-import type { IconType } from "react-icons";
-import {
-  FiActivity,
-  FiCode,
-  FiGlobe,
-  FiLink,
-  FiMousePointer,
-  FiSearch,
-  FiShoppingBag,
-  FiTag,
-  FiTerminal,
-  FiTrendingUp,
-  FiZap,
-} from "react-icons/fi";
-import {
-  SiBigcommerce,
-  SiGoogleanalytics,
-  SiGooglesearchconsole,
-  SiLooker,
-  SiSemrush,
-  SiShopify,
-  SiSquarespace,
-  SiWebflow,
-  SiWordpress,
-} from "react-icons/si";
+import Image from "next/image";
+import { FiTerminal } from "react-icons/fi";
 
 import { seoTools } from "@/data";
 
-const icons: Record<string, IconType> = {
-  "Screaming Frog": FiSearch,
-  "Search Console": SiGooglesearchconsole,
-  "Server logs": FiTerminal,
-  "Bing Webmaster Tools": FiGlobe,
-  "PageSpeed Insights": FiZap,
-  Lighthouse: FiActivity,
-  "Rich Results Test": FiCode,
-  GA4: SiGoogleanalytics,
-  GTM: FiTag,
-  "Merchant Center": FiShoppingBag,
-  "Looker Studio": SiLooker,
-  "Microsoft Clarity": FiMousePointer,
-  Semrush: SiSemrush,
-  Ahrefs: FiLink,
-  "SE Ranking": FiTrendingUp,
-  WordPress: SiWordpress,
-  Shopify: SiShopify,
-  Webflow: SiWebflow,
-  Squarespace: SiSquarespace,
-  BigCommerce: SiBigcommerce,
+const logos: Record<string, string> = {
+  "Screaming Frog": "/tools/screaming-frog.png",
+  "Search Console": "/tools/search-console.svg",
+  "Bing Webmaster Tools": "/tools/bing-webmaster.svg",
+  "PageSpeed Insights": "/tools/pagespeed.svg",
+  Lighthouse: "/tools/lighthouse.svg",
+  "Rich Results Test": "/tools/rich-results.png",
+  GA4: "/tools/ga4.svg",
+  GTM: "/tools/gtm.svg",
+  "Merchant Center": "/tools/merchant-center.svg",
+  "Looker Studio": "/tools/looker-studio.svg",
+  "Microsoft Clarity": "/tools/clarity.svg",
+  Semrush: "/tools/semrush.svg",
+  Ahrefs: "/tools/ahrefs.svg",
+  "SE Ranking": "/tools/se-ranking.png",
+  WordPress: "/tools/wordpress.svg",
+  Shopify: "/tools/shopify.svg",
+  Webflow: "/tools/webflow.svg",
+  Squarespace: "/tools/squarespace.svg",
+  BigCommerce: "/tools/bigcommerce.svg",
 };
 
 function Monogram({ name }: { name: string }) {
@@ -57,7 +33,9 @@ function Monogram({ name }: { name: string }) {
     .slice(0, 2)
     .toUpperCase();
 
-  return <span className="text-xs font-semibold">{letters}</span>;
+  return (
+    <span className="text-xs font-semibold text-slate-500">{letters}</span>
+  );
 }
 
 export function ToolsSection() {
@@ -78,16 +56,29 @@ export function ToolsSection() {
 
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
           {seoTools.map((tool) => {
-            const Icon = icons[tool.name];
+            const logo = logos[tool.name];
 
             return (
               <div
                 key={tool.name}
                 className="group flex items-center gap-3 rounded-xl border border-border bg-card p-3.5 transition-all duration-200 hover:border-accent/40 hover:shadow-[0_14px_40px_-28px_rgba(79,70,229,0.55)]"
               >
-                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-secondary text-slate-500 transition-colors duration-200 group-hover:bg-accent/10 group-hover:text-accent">
-                  {Icon ? (
-                    <Icon size={18} aria-hidden />
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center">
+                  {logo ? (
+                    <Image
+                      src={logo}
+                      alt=""
+                      width={28}
+                      height={28}
+                      unoptimized
+                      className="h-7 w-7 object-contain"
+                    />
+                  ) : tool.name === "Server logs" ? (
+                    <FiTerminal
+                      size={20}
+                      aria-hidden
+                      className="text-slate-500"
+                    />
                   ) : (
                     <Monogram name={tool.name} />
                   )}

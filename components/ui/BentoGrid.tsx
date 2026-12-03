@@ -30,7 +30,7 @@ export const BentoGrid = ({
   return (
     <div
       className={cn(
-        "grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-4",
+        "grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-6",
         className
       )}
     >
@@ -50,6 +50,8 @@ export const BentoGridItem = ({
   icon,
   href,
   accent,
+  tags,
+  stats,
 }: {
   className?: string;
   title?: string | React.ReactNode;
@@ -63,6 +65,8 @@ export const BentoGridItem = ({
   spareImg?: string;
   href?: string;
   accent?: boolean;
+  tags?: string[];
+  stats?: { value: string; label: string }[];
 }) => {
   const Icon = icon ? iconMap[icon as BentoIcon] : null;
 
@@ -76,6 +80,13 @@ export const BentoGridItem = ({
 
   const body = (
     <>
+      {accent && (
+        <FiMail
+          aria-hidden
+          className="pointer-events-none absolute -bottom-6 -right-4 z-0 h-36 w-36 text-white/10"
+        />
+      )}
+
       {img && (
         <div className="relative mb-5 aspect-[16/9] overflow-hidden rounded-xl border border-border/60 bg-secondary/50">
           <Image
@@ -89,7 +100,7 @@ export const BentoGridItem = ({
         </div>
       )}
 
-      <div className="flex flex-1 flex-col">
+      <div className="relative z-10 flex flex-1 flex-col">
         {Icon && (
           <span
             className={cn(
@@ -122,10 +133,41 @@ export const BentoGridItem = ({
           )}
         </div>
 
+        {tags && tags.length > 0 && (
+          <div className="mt-auto flex flex-wrap gap-1.5 pt-5">
+            {tags.map((tag) => (
+              <span
+                key={tag}
+                className="rounded-full border border-border bg-secondary/60 px-2.5 py-1 text-[11px] font-medium text-muted-foreground"
+              >
+                {tag}
+              </span>
+            ))}
+          </div>
+        )}
+
+        {stats && stats.length > 0 && (
+          <div className="mt-auto grid grid-cols-2 gap-2.5 pt-5">
+            {stats.map((stat) => (
+              <div
+                key={stat.label}
+                className="rounded-xl border border-border/70 bg-secondary/40 px-3 py-2.5"
+              >
+                <p className="text-xl font-semibold leading-none text-foreground">
+                  {stat.value}
+                </p>
+                <p className="mt-1 text-[11px] text-muted-foreground">
+                  {stat.label}
+                </p>
+              </div>
+            ))}
+          </div>
+        )}
+
         {href && (
           <span
             className={cn(
-              "mt-5 inline-flex items-center gap-1 text-sm font-medium",
+              "mt-auto inline-flex items-center gap-1 pt-6 text-sm font-medium",
               accent ? "text-white" : "text-accent"
             )}
           >

@@ -13,7 +13,8 @@ export const gridItems = [
     title: "Hi, I'm Bhuwan",
     description:
       "I'm a developer and technical SEO from Nepal. I build sites, and I fix the crawl, index and schema problems that keep good pages out of Google.",
-    className: "md:col-span-2",
+    tags: ["Based in Nepal", "US, UK, AU", "Open to work"],
+    className: "md:col-span-2 lg:col-span-2",
     imgClassName: "",
     titleClassName: "",
     img: "",
@@ -25,31 +26,31 @@ export const gridItems = [
     title: "Web Development",
     description:
       "WordPress, Shopify, Webflow, Squarespace, BigCommerce and custom Next.js builds. I can pick up whatever platform the site already runs on.",
-    className: "",
     imgClassName: "",
     titleClassName: "",
     img: "",
     spareImg: "",
     icon: "code",
+    className: "md:col-span-1 lg:col-span-2",
   },
   {
     id: 3,
     title: "Technical SEO",
     description:
       "Crawl budget, indexation, JSON-LD and Core Web Vitals. This is the plumbing most sites never check.",
-    className: "",
     imgClassName: "",
     titleClassName: "",
     img: "",
     spareImg: "",
     icon: "search",
+    className: "md:col-span-1 lg:col-span-2",
   },
   {
     id: 4,
     title: "Currently building 'Guess The Anime Character'",
     description:
       "A Wordle-style game built with React, TypeScript and MongoDB.",
-    className: "md:col-span-2",
+    className: "md:col-span-2 lg:col-span-2",
     imgClassName: "",
     titleClassName: "",
     img: "/recent-project.webp",
@@ -58,21 +59,26 @@ export const gridItems = [
   },
   {
     id: 5,
-    title: "22 projects · 7 accounts · 3 platforms · 4 countries",
+    title: "Work so far",
     description:
       "Mostly WordPress, Shopify and custom Next.js, for clients in four countries.",
-    className: "",
+    stats: [
+      { value: "22", label: "projects" },
+      { value: "7", label: "live accounts" },
+      { value: "3", label: "platforms" },
+      { value: "4", label: "countries" },
+    ],
     imgClassName: "",
     titleClassName: "",
     img: "",
     spareImg: "",
     icon: "chart",
+    className: "md:col-span-1 lg:col-span-2",
   },
   {
     id: 6,
     title: "Need a developer or an SEO fix?",
     description: "Let's build something that ranks.",
-    className: "",
     imgClassName: "",
     titleClassName: "",
     img: "",
@@ -80,6 +86,7 @@ export const gridItems = [
     icon: "mail",
     href: "#contact",
     accent: true,
+    className: "md:col-span-1 lg:col-span-2",
   },
 ];
 
