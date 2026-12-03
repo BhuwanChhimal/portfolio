@@ -11,7 +11,7 @@ import { BiLoaderAlt } from "react-icons/bi";
 
 const Hero = () => {
   const resumeUrl =
-    "https://drive.google.com/uc?export=download&id=1R9fZvcUfJ9EP1YDxSF2fTnx_3DyfEAVj";
+    "https://drive.google.com/uc?export=download&id=1aa4aTCEkjFFywWTKf660yIHM7EBeJr-r";
   const [downloaded, setDownloaded] = useState(false);
   const [isDownloading, setIsDownloading] = useState(false);
 
