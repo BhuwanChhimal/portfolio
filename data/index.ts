@@ -142,7 +142,7 @@ export const projects = [
 export const seoCaseStudies = [
   {
     id: 1,
-    title: "REsimpli — Product snippets from blog listicles",
+    title: "SaaS website client — Product snippets from blog listicles",
     problem:
       "Blog listicles ranked but weren't earning Product rich results; the schema stopped at BlogPosting.",
     action:
@@ -154,7 +154,7 @@ export const seoCaseStudies = [
   },
   {
     id: 2,
-    title: "Copperhead Plumbing — 12 service pages that wouldn't index",
+    title: "Plumber / HVAC client — 12 service pages that wouldn't index",
     problem:
       "Twelve service pages were stuck out of the index. Every normal gate passed — no noindex, clean canonicals, in the sitemap, internally linked.",
     action:
@@ -166,7 +166,7 @@ export const seoCaseStudies = [
   },
   {
     id: 3,
-    title: "RankMeTop — LCP on a long-form blog post",
+    title: "In-house project — LCP on a long-form blog post",
     problem: "/blog/seo-cost/ had an LCP over 3.5s on mobile.",
     action:
       "Traced it to an oversized featured image; resized and re-encoded it, then re-measured.",
@@ -314,14 +314,14 @@ export const testimonials = [
   {
     quote:
       "Bhuwan's technical SEO audit found issues our developers had missed for months. The crawl budget fix alone recovered 12 service pages that were stuck out of the index.",
-    name: "Copperhead Plumbing",
-    title: "Service Business Owner",
+    name: "Plumber / HVAC client",
+    title: "Service business owner",
   },
   {
     quote:
       "The JSON-LD implementation for our blog listicles got us Product rich results in Search Console. Clean, dev-ready schema that actually validates.",
-    name: "REsimpli",
-    title: "Marketing Team",
+    name: "SaaS website client",
+    title: "Marketing team",
   },
 ];
 
