@@ -54,7 +54,7 @@ const Hero = () => {
             words="I fix the crawl, index and schema problems that stop good content from ranking."
           />
           <p className="text-center md:tracking-wider mb-6 text-sm md:text-lg lg:text-xl text-muted-foreground dark:text-muted-foreground/80">
-            I'm Bhuwan, a Technical SEO Executive & Full Stack Developer from Nepal.
+            I&apos;m Bhuwan, a Technical SEO Executive &amp; Full Stack Developer from Nepal.
           </p>
           <div className="flex gap-4">
             <a href="#work">
