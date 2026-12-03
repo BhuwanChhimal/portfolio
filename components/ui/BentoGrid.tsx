@@ -46,7 +46,6 @@ export const BentoGridItem = ({
   img,
   imgClassName,
   titleClassName,
-  id,
   icon,
   href,
   accent,
@@ -95,7 +94,6 @@ export const BentoGridItem = ({
             fill
             className={cn("object-cover object-center", imgClassName)}
             sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-            priority={id === 4}
           />
         </div>
       )}

@@ -30,6 +30,10 @@ const RecentProjects = () => {
                 <img
                   src={item.img}
                   alt={item.title}
+                  width={1000}
+                  height={650}
+                  loading="lazy"
+                  decoding="async"
                   className="h-full w-full object-cover object-center transition-transform duration-500 group-hover:scale-[1.03]"
                 />
               </div>
@@ -49,7 +53,16 @@ const RecentProjects = () => {
                         key={index}
                         className="flex h-8 w-8 items-center justify-center rounded-full border-2 border-card bg-background"
                       >
-                        <img src={icon} alt="tech" className="h-4 w-4" />
+                        <img
+                          src={icon}
+                          alt=""
+                          aria-hidden
+                          width={16}
+                          height={16}
+                          loading="lazy"
+                          decoding="async"
+                          className="h-4 w-4"
+                        />
                       </span>
                     ))}
                   </div>
