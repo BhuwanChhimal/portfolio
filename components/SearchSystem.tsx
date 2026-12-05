@@ -3,11 +3,14 @@
 import { useState, useRef } from "react";
 import {
   motion,
+  AnimatePresence,
   useScroll,
   useTransform,
   useSpring,
   type MotionValue,
 } from "framer-motion";
+
+import { cn } from "@/utils/cn";
 
 const nodes = [
   { label: "Crawl", sub: "Can Googlebot reach it?", x: 50, y: 10 },
@@ -27,7 +30,15 @@ const branches = [
   { x: 15.4, y: 30 },
 ];
 
-const nodeDetails: Record<string, { title: string; blurb: string; checks: string[]; fix: string[]; insight: string }> = {
+type NodeDetail = {
+  title: string;
+  blurb: string;
+  checks: string[];
+  fix: string[];
+  insight: string;
+};
+
+const nodeDetails: Record<string, NodeDetail> = {
   Crawl: {
     title: "Crawl — Can Googlebot reach it?",
     blurb:
@@ -150,7 +161,7 @@ function Branch({
   const start = 0.08 + index * 0.055;
   const x2 = useTransform(progress, [start, start + 0.3], [50, end.x]);
   const y2 = useTransform(progress, [start, start + 0.3], [50, end.y]);
-  const opacity = useTransform(progress, [start, start + 0.1], [0.2, 1]);
+  const opacity = useTransform(progress, [start, start + 0.1], [0.15, 1]);
 
   return (
     <motion.line
@@ -159,7 +170,7 @@ function Branch({
       x2={x2}
       y2={y2}
       stroke="url(#branchGradient)"
-      strokeWidth={1.6}
+      strokeWidth={1.5}
       strokeLinecap="round"
       vectorEffect="non-scaling-stroke"
       style={{ opacity }}
@@ -183,47 +194,139 @@ function Node({
   const isExpanded = expandedId === node.label;
   const start = 0.24 + index * 0.055;
   const y = useTransform(progress, [start, start + 0.2], [14, 0]);
-  const scale = useTransform(progress, [start, start + 0.2], [0.92, 1]);
-
-  const isActive = isExpanded;
-  const detail = nodeDetails[node.label];
+  const opacity = useTransform(progress, [start, start + 0.2], [0, 1]);
 
   return (
     <div
-      className="absolute -translate-x-1/2 -translate-y-1/2 cursor-pointer select-none"
+      role="button"
+      tabIndex={0}
+      aria-pressed={isExpanded}
+      aria-label={`${node.label} — ${node.sub}`}
+      className="absolute z-10 -translate-x-1/2 -translate-y-1/2 cursor-pointer select-none rounded-xl outline-none focus-visible:ring-2 focus-visible:ring-accent/60 focus-visible:ring-offset-2"
       style={{ left: `${node.x}%`, top: `${node.y}%` }}
       onClick={() => setExpandedId(isExpanded ? null : node.label)}
+      onKeyDown={(event) => {
+        if (event.key === "Enter" || event.key === " ") {
+          event.preventDefault();
+          setExpandedId(isExpanded ? null : node.label);
+        }
+      }}
     >
       <motion.div
-        style={{ y, scale }}
-        className="text-center"
+        style={{ y, opacity }}
+        className="flex justify-center"
+        initial={false}
       >
         <motion.div
+          initial={{ scale: 1 }}
           animate={{
-            scale: [1, 1.06, 1],
-            opacity: [1, 0.92, 1],
+            scale: isExpanded ? 1.08 : [1, 1.04, 1],
           }}
           transition={{
-            duration: 4,
-            repeat: Infinity,
+            duration: isExpanded ? 0.25 : 3.6,
+            repeat: isExpanded ? 0 : Infinity,
             ease: "easeInOut",
-            delay: index * 0.25,
+            delay: isExpanded ? 0 : index * 0.35,
           }}
           className={cn(
-            "inline-block w-[84px] rounded-xl border p-2 px-3 py-2.5 shadow-sm text-center transition-all duration-300",
-            isActive
-              ? "border-accent bg-accent text-white scale-110 shadow-[0_0_20px_rgba(79,70,229,0.35)]"
-              : "border-border bg-white text-slate-600 hover:border-accent/40 hover:bg-accent/50"
+            "w-[124px] rounded-xl border bg-white px-3 py-2.5 text-center shadow-[0_6px_18px_-12px_rgba(15,23,42,0.4)] sm:w-[156px]",
+            isExpanded
+              ? "border-accent bg-accent shadow-[0_0_0_4px_rgba(79,70,229,0.12)]"
+              : "border-border hover:border-accent/50"
           )}
         >
-          <p className="text-[11px] font-semibold text-foreground sm:text-sm leading-none">
+          <p
+            className={cn(
+              "text-[12px] font-semibold leading-none sm:text-sm",
+              isExpanded ? "text-white" : "text-foreground"
+            )}
+          >
             {node.label}
           </p>
-          <p className="mt-0.5 hidden text-[10px] leading-tight text-muted-foreground sm:block">
+          <p
+            className={cn(
+              "mt-1.5 text-[10px] leading-snug",
+              isExpanded ? "text-white/85" : "text-muted-foreground"
+            )}
+          >
             {node.sub}
           </p>
         </motion.div>
       </motion.div>
+    </div>
+  );
+}
+
+function DetailPanel({
+  detail,
+  onClose,
+}: {
+  detail: NodeDetail;
+  onClose: () => void;
+}) {
+  return (
+    <div className="relative flex flex-col rounded-2xl border border-border bg-card p-7 md:p-8 shadow-[0_24px_60px_-30px_rgba(15,23,42,0.35)]">
+      <button
+        type="button"
+        onClick={onClose}
+        aria-label="Close detail"
+        className="absolute right-4 top-4 flex h-8 w-8 items-center justify-center rounded-full border border-border text-muted-foreground transition-colors hover:border-accent/40 hover:text-accent"
+      >
+        <svg
+          width="14"
+          height="14"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        >
+          <line x1="18" y1="6" x2="6" y2="18" />
+          <line x1="6" y1="6" x2="18" y2="18" />
+        </svg>
+      </button>
+
+      <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-accent">
+        Technical SEO
+      </p>
+      <h3 className="mt-2 pr-8 text-xl font-semibold tracking-tight text-foreground md:text-2xl">
+        {detail.title}
+      </h3>
+      <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
+        {detail.blurb}
+      </p>
+
+      <div className="mt-6 space-y-5">
+        <div>
+          <h4 className="mb-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-accent">
+            What I check
+          </h4>
+          <ul className="list-disc space-y-1.5 pl-4 text-sm leading-relaxed text-muted-foreground marker:text-accent/50">
+            {detail.checks.map((item) => (
+              <li key={item}>{item}</li>
+            ))}
+          </ul>
+        </div>
+        <div>
+          <h4 className="mb-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-accent">
+            The fix I apply
+          </h4>
+          <ul className="list-disc space-y-1.5 pl-4 text-sm leading-relaxed text-muted-foreground marker:text-accent/50">
+            {detail.fix.map((item) => (
+              <li key={item}>{item}</li>
+            ))}
+          </ul>
+        </div>
+        <div className="rounded-xl border border-accent/20 bg-accent/5 p-4">
+          <p className="mb-1.5 text-[10px] font-semibold uppercase tracking-[0.14em] text-accent">
+            My take
+          </p>
+          <p className="text-sm leading-relaxed text-foreground">
+            {detail.insight}
+          </p>
+        </div>
+      </div>
     </div>
   );
 }
@@ -246,32 +349,39 @@ export function SearchSystem() {
   const coreScale = useTransform(progress, [0, 0.4], [0.86, 1]);
   const coreOpacity = useTransform(progress, [0, 0.25], [0.4, 1]);
 
+  const close = () => setExpandedId(null);
+
   return (
     <section
       id="search-system"
       className="scroll-mt-24 border-b border-border bg-background py-20 md:py-24"
     >
       <div className="mx-auto max-w-7xl px-5 sm:px-10">
-        <div className="mb-10 text-center">
+        <div className="mb-12 text-center">
           <p className="section-kicker">How it fits together</p>
-          <h2 className="section-title mt-2">Six steps between a page and a visit</h2>
+          <h2 className="section-title mt-2">
+            Six steps between a page and a visit
+          </h2>
           <p className="section-subtitle">
-            A page can fail at any of these. Fix the one that is broken and the rest start working again.
+            A page can fail at any of these. Click a step to see what I check
+            and how I fix it.
           </p>
         </div>
 
-        <div className="relative grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-          {/* Diagram side */}
-          <div
-            className="lg:col-span-7 relative"
-            style={{ minHeight: 520 }}
+        <motion.div
+          layout
+          transition={{ type: "spring", stiffness: 110, damping: 22 }}
+          className="flex flex-col items-center justify-center gap-8 lg:flex-row lg:items-center"
+        >
+          {/* Diagram */}
+          <motion.div
+            layout
+            transition={{ type: "spring", stiffness: 110, damping: 22 }}
+            className="relative aspect-square w-full max-w-[600px] shrink-0 lg:flex-1"
           >
             <div
               ref={ref}
-              className={cn(
-                "relative mx-auto aspect-square w-full max-w-[680px]",
-                expandedId ? "-translate-x-[6%] mx-0 transition-transform duration-500" : "transition-transform duration-500"
-              )}
+              className="relative h-full w-full"
             >
               <svg
                 aria-hidden
@@ -288,8 +398,8 @@ export function SearchSystem() {
                     x2="100"
                     y2="100"
                   >
-                    <stop offset="0%" stopColor="#6366f1" stopOpacity="0.55" />
-                    <stop offset="100%" stopColor="#a5b4fc" stopOpacity="0.9" />
+                    <stop offset="0%" stopColor="#6366f1" stopOpacity="0.5" />
+                    <stop offset="100%" stopColor="#a5b4fc" stopOpacity="0.85" />
                   </linearGradient>
                 </defs>
                 {branches.map((end, index) => (
@@ -305,30 +415,17 @@ export function SearchSystem() {
               {/* Soft halo behind the core */}
               <div
                 aria-hidden
-                className={cn(
-                  "absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 rounded-full blur-2xl transition-all duration-500",
-                  expandedId
-                    ? "h-32 w-32 bg-accent/10"
-                    : "h-40 w-40 bg-accent/10"
-                )}
+                className="absolute left-1/2 top-1/2 h-40 w-40 -translate-x-1/2 -translate-y-1/2 rounded-full bg-accent/10 blur-2xl sm:h-52 sm:w-52"
               />
 
               <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2">
                 <motion.div
                   style={{ scale: coreScale, opacity: coreOpacity }}
-                  className={cn(
-                    "relative flex h-24 w-24 flex-col items-center justify-center rounded-full border border-accent/30 bg-white text-center shadow-[0_20px_60px_-30px_rgba(79,70,229,0.65)] transition-all duration-500",
-                    expandedId
-                      ? "h-28 w-28 border-accent/50 scale-105"
-                      : "sm:h-36 sm:w-36"
-                  )}
+                  className="relative flex h-24 w-24 flex-col items-center justify-center rounded-full border border-accent/30 bg-white text-center shadow-[0_20px_60px_-30px_rgba(79,70,229,0.65)] sm:h-36 sm:w-36"
                 >
                   <span
                     aria-hidden
-                    className={cn(
-                      "absolute inset-[-9px] rounded-full border border-dashed border-accent/25 animate-[spin_26s_linear_infinite]",
-                      expandedId ? "opacity-40" : "opacity-100"
-                    )}
+                    className="absolute inset-[-9px] animate-[spin_26s_linear_infinite] rounded-full border border-dashed border-accent/25"
                   />
                   <span className="text-[10px] font-semibold uppercase tracking-[0.16em] text-accent sm:text-[11px]">
                     Technical
@@ -353,91 +450,26 @@ export function SearchSystem() {
                 />
               ))}
             </div>
-          </div>
+          </motion.div>
 
-          {/* Expanded detail panel */}
-          {detail && (
-            <div className="lg:col-span-5">
-              <motion.div
-                initial={{ x: 30, opacity: 0 }}
-                animate={{ x: 0, opacity: 1 }}
-                exit={{ x: 30, opacity: 0 }}
-                transition={{ duration: 0.4, ease: "easeOut" }}
-                className="relative flex h-full flex-col rounded-2xl border border-border bg-card p-8 md:p-10 shadow-[0_24px_60px_-20px_rgba(15,23,42,0.08)]"
+          {/* Detail panel */}
+          <AnimatePresence mode="popLayout">
+            {detail && (
+              <motion.aside
+                key={expandedId}
+                layout
+                initial={{ opacity: 0, x: 48 }}
+                animate={{ opacity: 1, x: 0 }}
+                exit={{ opacity: 0, x: 48 }}
+                transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
+                className="w-full max-w-[460px] lg:w-[400px] lg:flex-none"
               >
-                <button
-                  type="button"
-                  onClick={() => setExpandedId(null)}
-                  aria-label="Close detail"
-                  className="absolute top-4 right-4 p-2 rounded-md text-muted-foreground hover:text-accent hover:bg-accent/5 transition-colors"
-                >
-                  <span className="sr-only">Close</span>
-                  <svg
-                    width="18"
-                    height="18"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  >
-                    <line x1="18" y1="6" x2="6" y2="18" />
-                    <line x1="6" y1="6" x2="18" y2="18" />
-                  </svg>
-                </button>
-
-                <div className="mt-2 flex items-baseline gap-2">
-                  <span className="text-xs font-semibold uppercase tracking-wider text-accent">
-                    Technical SEO
-                  </span>
-                </div>
-                <h3 className="mt-1 text-2xl font-semibold tracking-tight text-foreground">
-                  {detail.title}
-                </h3>
-                <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-                  {detail.blurb}
-                </p>
-
-                <div className="mt-8 space-y-6">
-                  <div>
-                    <h4 className="mb-2 text-xs font-semibold uppercase tracking-[0.14em] text-accent">
-                      What I check
-                    </h4>
-                    <ul className="space-y-2 text-sm leading-relaxed text-muted-foreground list-disc pl-5">
-                      {detail.checks.map((item, i) => (
-                        <li key={i}>{item}</li>
-                      ))}
-                    </ul>
-                  </div>
-                  <div>
-                    <h4 className="mb-2 text-xs font-semibold uppercase tracking-[0.14em] text-accent">
-                      The fix I apply
-                    </h4>
-                    <ul className="space-y-2 text-sm leading-relaxed text-muted-foreground list-disc pl-5">
-                      {detail.fix.map((item, i) => (
-                        <li key={i}>{item}</li>
-                      ))}
-                    </ul>
-                  </div>
-                  <div className="pt-4 rounded-xl border border-accent/20 bg-accent/5 p-5">
-                    <p className="mb-2 text-xs font-semibold uppercase tracking-[0.14em] text-accent">
-                      My take
-                    </p>
-                    <p className="text-sm leading-relaxed text-foreground">
-                      {detail.insight}
-                    </p>
-                  </div>
-                </div>
-              </motion.div>
-            </div>
-          )}
-        </div>
+                <DetailPanel detail={detail} onClose={close} />
+              </motion.aside>
+            )}
+          </AnimatePresence>
+        </motion.div>
       </div>
     </section>
   );
-}
-
-function cn(...classes: (string | undefined | null | false)[]) {
-  return classes.filter(Boolean).join(" ");
 }
