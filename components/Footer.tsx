@@ -40,10 +40,10 @@ const Footer = () => {
           day.
         </p>
 
-        <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
+        <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3">
           <a
             href="mailto:bhuwanchhimal@gmail.com"
-            className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-accent px-7 py-3.5 text-sm font-medium text-accent-foreground shadow-sm transition-all duration-200 hover:bg-accent/90 hover:shadow-md sm:w-auto"
+            className="inline-flex w-full sm:w-auto items-center justify-center gap-2 min-w-[150px] rounded-xl border border-border bg-white px-7 py-3.5 text-sm font-medium text-center text-foreground transition-colors duration-200 hover:border-accent/40 hover:bg-accent/5"
           >
             <FiMail size={16} />
             Email me
@@ -52,22 +52,21 @@ const Footer = () => {
             href="https://www.linkedin.com/in/bhuwan-chhimal-552872261/"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-border bg-white px-7 py-3.5 text-sm font-medium text-foreground transition-colors duration-200 hover:border-accent/40 hover:bg-accent/5 sm:w-auto"
+            className="inline-flex w-full sm:w-auto items-center justify-center gap-2 min-w-[150px] rounded-xl border border-border bg-white px-7 py-3.5 text-sm font-medium text-center text-foreground transition-colors duration-200 hover:border-accent/40 hover:bg-accent/5"
           >
             Connect on LinkedIn
             <FiArrowUpRight size={15} />
           </a>
+          <a
+            href="https://drive.google.com/uc?export=download&id=1aa4aTCEkjFFywWTKf660yIHM7EBeJr-r"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex w-full sm:w-auto items-center justify-center gap-2 min-w-[150px] rounded-xl border border-border bg-white px-7 py-3.5 text-sm font-medium text-center text-foreground transition-colors duration-200 hover:border-accent/40 hover:bg-accent/5"
+          >
+            <FiFileText size={16} />
+            Download my resume (PDF)
+          </a>
         </div>
-
-        <a
-          href="https://drive.google.com/uc?export=download&id=1aa4aTCEkjFFywWTKf660yIHM7EBeJr-r"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-border bg-white px-7 py-3.5 text-sm font-medium text-foreground transition-colors duration-200 hover:border-accent/40 hover:bg-accent/5 sm:w-auto"
-        >
-          <FiFileText size={16} />
-          Download my résumé (PDF)
-        </a>
       </div>
 
       <div className="relative border-t border-border">
