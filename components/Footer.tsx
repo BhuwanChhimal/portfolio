@@ -72,13 +72,7 @@ const Footer = () => {
       <div className="relative border-t border-border">
         <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 px-5 py-6 sm:flex-row sm:px-10">
           <p className="text-sm text-muted-foreground">
-            © {new Date().getFullYear()} Bhuwan Chhimal · Technical SEO ·{" "}
-            <a
-              href="/sitemap.xml"
-              className="transition-colors hover:text-accent"
-            >
-              Sitemap
-            </a>
+            © {new Date().getFullYear()} Bhuwan Chhimal · Technical SEO
           </p>
 
           <div className="flex items-center gap-2">
