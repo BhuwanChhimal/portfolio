@@ -30,6 +30,19 @@ const branches = [
   { x: 15.4, y: 30 },
 ];
 
+// Angle of each node around the wheel, measured from the 3 o'clock position.
+function nodeAngle(label: string) {
+  const node = nodes.find((item) => item.label === label);
+  if (!node) return 0;
+  return (Math.atan2(node.y - 50, node.x - 50) * 180) / Math.PI;
+}
+
+// Rotate along the shortest arc so the wheel never spins the long way round.
+function shortestRotation(from: number, to: number) {
+  const delta = ((((to - from + 180) % 360) + 360) % 360) - 180;
+  return from + delta;
+}
+
 type NodeDetail = {
   title: string;
   blurb: string;
@@ -183,13 +196,15 @@ function Node({
   index,
   progress,
   expandedId,
-  setExpandedId,
+  rotation,
+  onSelect,
 }: {
   node: (typeof nodes)[number];
   index: number;
   progress: MotionValue<number>;
   expandedId: string | null;
-  setExpandedId: (id: string | null) => void;
+  rotation: number;
+  onSelect: (label: string) => void;
 }) {
   const isExpanded = expandedId === node.label;
   const start = 0.24 + index * 0.055;
@@ -202,13 +217,13 @@ function Node({
       tabIndex={0}
       aria-pressed={isExpanded}
       aria-label={`${node.label} — ${node.sub}`}
-      className="absolute z-10 -translate-x-1/2 -translate-y-1/2 cursor-pointer select-none rounded-xl outline-none focus-visible:ring-2 focus-visible:ring-accent/60 focus-visible:ring-offset-2"
+      className="pointer-events-auto absolute z-10 -translate-x-1/2 -translate-y-1/2 cursor-pointer select-none rounded-xl outline-none focus-visible:ring-2 focus-visible:ring-accent/60 focus-visible:ring-offset-2"
       style={{ left: `${node.x}%`, top: `${node.y}%` }}
-      onClick={() => setExpandedId(isExpanded ? null : node.label)}
+      onClick={() => onSelect(node.label)}
       onKeyDown={(event) => {
         if (event.key === "Enter" || event.key === " ") {
           event.preventDefault();
-          setExpandedId(isExpanded ? null : node.label);
+          onSelect(node.label);
         }
       }}
     >
@@ -221,12 +236,16 @@ function Node({
           initial={{ scale: 1 }}
           animate={{
             scale: isExpanded ? 1.08 : [1, 1.04, 1],
+            rotate: -rotation,
           }}
           transition={{
-            duration: isExpanded ? 0.25 : 3.6,
-            repeat: isExpanded ? 0 : Infinity,
-            ease: "easeInOut",
-            delay: isExpanded ? 0 : index * 0.35,
+            scale: {
+              duration: isExpanded ? 0.25 : 3.6,
+              repeat: isExpanded ? 0 : Infinity,
+              ease: "easeInOut",
+              delay: isExpanded ? 0 : index * 0.35,
+            },
+            rotate: { type: "spring", stiffness: 80, damping: 18 },
           }}
           className={cn(
             "w-[124px] rounded-xl border bg-white px-3 py-2.5 text-center shadow-[0_6px_18px_-12px_rgba(15,23,42,0.4)] sm:w-[156px]",
@@ -334,6 +353,7 @@ function DetailPanel({
 export function SearchSystem() {
   const ref = useRef<HTMLDivElement>(null);
   const [expandedId, setExpandedId] = useState<string | null>(null);
+  const [rotation, setRotation] = useState(0);
   const detail = expandedId ? nodeDetails[expandedId] : null;
 
   const { scrollYProgress } = useScroll({
@@ -349,7 +369,17 @@ export function SearchSystem() {
   const coreScale = useTransform(progress, [0, 0.4], [0.86, 1]);
   const coreOpacity = useTransform(progress, [0, 0.25], [0.4, 1]);
 
-  const close = () => setExpandedId(null);
+  const select = (label: string) => {
+    const next = expandedId === label ? null : label;
+    setExpandedId(next);
+    const target = next ? -nodeAngle(next) : 0;
+    setRotation((current) => shortestRotation(current, target));
+  };
+
+  const close = () => {
+    setExpandedId(null);
+    setRotation((current) => shortestRotation(current, 0));
+  };
 
   return (
     <section
@@ -371,7 +401,7 @@ export function SearchSystem() {
         <motion.div
           layout
           transition={{ type: "spring", stiffness: 110, damping: 22 }}
-          className="flex flex-col items-center justify-center gap-8 lg:flex-row lg:items-center"
+          className="flex flex-col items-center justify-center gap-8 lg:flex-row lg:items-start"
         >
           {/* Diagram */}
           <motion.div
@@ -383,12 +413,18 @@ export function SearchSystem() {
               ref={ref}
               className="relative h-full w-full"
             >
-              <svg
+              {/* Rotating connector lines */}
+              <motion.div
                 aria-hidden
-                className="absolute inset-0 h-full w-full"
-                viewBox="0 0 100 100"
-                preserveAspectRatio="none"
+                className="pointer-events-none absolute inset-0"
+                animate={{ rotate: rotation, scale: detail ? 0.92 : 1 }}
+                transition={{ type: "spring", stiffness: 80, damping: 18 }}
               >
+                <svg
+                  className="h-full w-full"
+                  viewBox="0 0 100 100"
+                  preserveAspectRatio="none"
+                >
                 <defs>
                   <linearGradient
                     id="branchGradient"
@@ -410,7 +446,8 @@ export function SearchSystem() {
                     progress={progress}
                   />
                 ))}
-              </svg>
+                </svg>
+              </motion.div>
 
               {/* Soft halo behind the core */}
               <div
@@ -418,7 +455,7 @@ export function SearchSystem() {
                 className="absolute left-1/2 top-1/2 h-40 w-40 -translate-x-1/2 -translate-y-1/2 rounded-full bg-accent/10 blur-2xl sm:h-52 sm:w-52"
               />
 
-              <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2">
+              <div className="absolute left-1/2 top-1/2 z-10 -translate-x-1/2 -translate-y-1/2">
                 <motion.div
                   style={{ scale: coreScale, opacity: coreOpacity }}
                   className="relative flex h-24 w-24 flex-col items-center justify-center rounded-full border border-accent/30 bg-white text-center shadow-[0_20px_60px_-30px_rgba(79,70,229,0.65)] sm:h-36 sm:w-36"
@@ -439,16 +476,24 @@ export function SearchSystem() {
                 </motion.div>
               </div>
 
-              {nodes.map((node, index) => (
-                <Node
-                  key={node.label}
-                  node={node}
-                  index={index}
-                  progress={progress}
-                  expandedId={expandedId}
-                  setExpandedId={setExpandedId}
-                />
-              ))}
+              {/* Rotating nodes */}
+              <motion.div
+                className="pointer-events-none absolute inset-0 z-20"
+                animate={{ rotate: rotation, scale: detail ? 0.92 : 1 }}
+                transition={{ type: "spring", stiffness: 80, damping: 18 }}
+              >
+                {nodes.map((node, index) => (
+                  <Node
+                    key={node.label}
+                    node={node}
+                    index={index}
+                    progress={progress}
+                    expandedId={expandedId}
+                    rotation={rotation}
+                    onSelect={select}
+                  />
+                ))}
+              </motion.div>
             </div>
           </motion.div>
 
