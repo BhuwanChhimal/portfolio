@@ -6,9 +6,7 @@ import { seoTools } from "@/data";
 const logos: Record<string, string> = {
   "Screaming Frog": "/tools/screaming-frog.png",
   "Search Console": "/tools/search-console.svg",
-  "Bing Webmaster Tools": "/tools/bing-webmaster.svg",
   "PageSpeed Insights": "/tools/pagespeed.svg",
-  Lighthouse: "/tools/lighthouse.svg",
   "Rich Results Test": "/tools/rich-results.png",
   GA4: "/tools/ga4.svg",
   GTM: "/tools/gtm.svg",

@@ -63,9 +63,9 @@ const Footer = () => {
           href="https://drive.google.com/uc?export=download&id=1aa4aTCEkjFFywWTKf660yIHM7EBeJr-r"
           target="_blank"
           rel="noopener noreferrer"
-          className="mt-5 inline-flex items-center gap-1.5 text-sm font-medium text-muted-foreground transition-colors hover:text-accent"
+          className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-border bg-white px-7 py-3.5 text-sm font-medium text-foreground transition-colors duration-200 hover:border-accent/40 hover:bg-accent/5 sm:w-auto"
         >
-          <FiFileText size={15} />
+          <FiFileText size={16} />
           Download my résumé (PDF)
         </a>
       </div>
