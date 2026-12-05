@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { FiArrowUpRight } from "react-icons/fi";
 
 import { projects } from "@/data";
@@ -12,11 +13,12 @@ const RecentProjects = () => {
     >
       <div className="mx-auto max-w-7xl px-5 sm:px-10">
         <div className="mb-14 text-center">
-          <p className="section-kicker">Selected work</p>
-          <h2 className="section-title mt-2">Things I&apos;ve built</h2>
+          <p className="section-kicker">Development</p>
+          <h2 className="section-title mt-2">I can build it, too</h2>
           <p className="section-subtitle">
-            A small selection of things I&apos;ve built, mostly React and
-            Next.js apps.
+            Websites and apps shipped end to end. It&apos;s why my tickets for
+            developers come with working code — and why &ldquo;that&apos;s a
+            dev problem&rdquo; isn&apos;t in my vocabulary.
           </p>
         </div>
 
@@ -27,13 +29,12 @@ const RecentProjects = () => {
               className="group flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-card transition-all duration-200 hover:border-accent/30 hover:shadow-[0_18px_50px_-30px_rgba(79,70,229,0.45)]"
             >
               <div className="relative h-44 overflow-hidden bg-secondary">
-                <img
+                <Image
                   src={item.img}
                   alt={item.title}
                   width={1000}
                   height={650}
                   loading="lazy"
-                  decoding="async"
                   className="h-full w-full object-cover object-center transition-transform duration-500 group-hover:scale-[1.03]"
                 />
               </div>

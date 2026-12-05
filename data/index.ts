@@ -1,7 +1,7 @@
 export const navItems = [
   { name: "About", link: "#about" },
-  { name: "Work", link: "#work" },
   { name: "SEO", link: "#seo" },
+  { name: "Build", link: "#work" },
   { name: "Tools", link: "#tools" },
   { name: "Process", link: "#process" },
   { name: "Contact", link: "#contact" },
@@ -12,8 +12,8 @@ export const gridItems = [
     id: 1,
     title: "Hi, I'm Bhuwan",
     description:
-      "I'm a developer and technical SEO from Nepal. I build sites, and I fix the crawl, index and schema problems that keep good pages out of Google.",
-    tags: ["Based in Nepal", "US, UK, AU", "Open to work"],
+      "Technical SEO executive at RankMeTop and the named technical owner on live accounts across the US, UK and Australia. CSIT background, so the code side of a fix never gets outsourced.",
+    tags: ["Based in Nepal", "US, UK, AU clients", "Open to work"],
     className: "md:col-span-2 lg:col-span-2",
     imgClassName: "",
     titleClassName: "",
@@ -22,22 +22,10 @@ export const gridItems = [
     icon: "user",
   },
   {
-    id: 2,
-    title: "Web Development",
-    description:
-      "WordPress, Shopify, Webflow, Squarespace, BigCommerce and custom Next.js builds. I can pick up whatever platform the site already runs on.",
-    imgClassName: "",
-    titleClassName: "",
-    img: "",
-    spareImg: "",
-    icon: "code",
-    className: "md:col-span-1 lg:col-span-2",
-  },
-  {
     id: 3,
     title: "Technical SEO",
     description:
-      "Crawl budget, indexation, JSON-LD and Core Web Vitals. This is the plumbing most sites never check.",
+      "Crawl budget, indexation, JSON-LD and Core Web Vitals — the plumbing most sites never check. Diagnosed to cause, prioritised by risk, fixed at the root.",
     imgClassName: "",
     titleClassName: "",
     img: "",
@@ -46,10 +34,22 @@ export const gridItems = [
     className: "md:col-span-1 lg:col-span-2",
   },
   {
+    id: 2,
+    title: "Implementation, not just tickets",
+    description:
+      "WordPress, Shopify, Webflow, Squarespace and BigCommerce. I ship fixes myself where access allows — WPCode, theme files, Liquid — and write dev-ready tickets with working code where it doesn't.",
+    imgClassName: "",
+    titleClassName: "",
+    img: "",
+    spareImg: "",
+    icon: "code",
+    className: "md:col-span-1 lg:col-span-2",
+  },
+  {
     id: 4,
     title: "Currently building 'Guess The Anime Character'",
     description:
-      "A Wordle-style game built with React, TypeScript and MongoDB.",
+      "A Wordle-style game built with React, TypeScript and MongoDB — because understanding how sites are built is part of the job.",
     className: "md:col-span-2 lg:col-span-2",
     imgClassName: "",
     titleClassName: "",
@@ -61,11 +61,11 @@ export const gridItems = [
     id: 5,
     title: "Work so far",
     description:
-      "Mostly WordPress, Shopify and custom Next.js, for clients in four countries.",
+      "As named technical owner on SEO projects — mostly WordPress, Shopify and Webflow, for clients in four countries.",
     stats: [
       { value: "22", label: "projects" },
       { value: "7", label: "live accounts" },
-      { value: "3", label: "platforms" },
+      { value: "5", label: "platforms" },
       { value: "4", label: "countries" },
     ],
     imgClassName: "",
@@ -77,8 +77,8 @@ export const gridItems = [
   },
   {
     id: 6,
-    title: "Need a developer or an SEO fix?",
-    description: "Let's build something that ranks.",
+    title: "Need a technical SEO?",
+    description: "Tell me what's broken — I'll tell you how I'd fix it.",
     imgClassName: "",
     titleClassName: "",
     img: "",
@@ -97,7 +97,7 @@ export const projects = [
     des: "A Wordle-style game. You get a few clues, six tries and a share card at the end.",
     img: "/recent-project.webp",
     iconLists: ["/re.svg", "/tail.svg", "/js.svg", "/mongo.svg", "/express.svg"],
-    link: "https://chatify-fk94.onrender.com",
+    link: "https://github.com/BhuwanChhimal",
     type: "dev",
   },
   {
@@ -106,7 +106,7 @@ export const projects = [
     des: "A real-time chat app with rooms, message history and image sharing.",
     img: "/chatify.webp",
     iconLists: ["/re.svg", "/tail.svg", "/js.svg", "/mongo.svg", "/express.svg"],
-    link: "https://chatify-fk94.onrender.com",
+    link: "https://github.com/BhuwanChhimal",
     type: "dev",
   },
   {
@@ -262,129 +262,45 @@ export const seoTools = [
   { name: "BigCommerce", category: "Platforms", note: "Storefront SEO" },
 ];
 
-export const workExperience = [
+export const experience = [
   {
     id: 1,
     title: "Technical SEO Executive",
     company: "RankMeTop",
-    desc:
-      "I look after the technical side of seven live accounts in the US, UK and Australia. That means crawl and index diagnostics, template-level JSON-LD, migration support and Core Web Vitals work.",
-    className: "md:col-span-2",
     period: "Aug 2026 – Present",
-    thumbnail: "/exp1.svg",
-    type: "seo",
+    desc: "Named technical owner on seven live accounts across the US, UK and Australia: crawl and index diagnostics, template-level JSON-LD, migration support and Core Web Vitals work.",
   },
   {
     id: 2,
     title: "SEO Intern",
     company: "RankMeTop",
-    desc:
-      "I joined in January 2026 and learned on live sites: crawl diagnostics, schema builds and technical audits across WordPress and Shopify.",
-    className: "md:col-span-2",
     period: "Jan 2026 – Aug 2026",
-    thumbnail: "/exp2.svg",
-    type: "seo",
+    desc: "Learned on live sites: crawl diagnostics, schema builds and technical audits across WordPress and Shopify.",
   },
   {
     id: 3,
     title: "Frontend Engineer Intern",
-    desc:
-      "Built interactive pieces of a web platform in React and worked with the senior frontend team on release.",
-    className: "md:col-span-2",
+    company: "JSM Tech",
     period: "2025",
-    thumbnail: "/exp3.svg",
-    type: "dev",
+    desc: "Built interactive pieces of a web platform in React alongside the senior frontend team.",
   },
   {
     id: 4,
-    title: "Mobile App Dev - JSM Tech",
-    desc:
-      "Shipped one React Native codebase to both the App Store and Google Play.",
-    className: "md:col-span-2",
+    title: "Mobile App Developer",
+    company: "JSM Tech",
     period: "2025",
-    thumbnail: "/exp4.svg",
-    type: "dev",
-  },
-  {
-    id: 5,
-    title: "Freelance App Dev Project",
-    desc:
-      "Took a client's app from the first sketch through to a store release, on my own.",
-    className: "md:col-span-2",
-    period: "2024",
-    thumbnail: "/exp1.svg",
-    type: "dev",
-  },
-  {
-    id: 6,
-    title: "Lead Frontend Developer",
-    desc:
-      "Owned frontend features from design handoff to release, and kept the component library in shape.",
-    className: "md:col-span-2",
-    period: "2024",
-    thumbnail: "/exp2.svg",
-    type: "dev",
-  },
-];
-
-export const testimonials = [
-  {
-    quote:
-      "His audit turned up issues our own devs had missed for months. The crawl budget fix alone brought 12 service pages back into the index.",
-    name: "Plumber / HVAC client",
-    title: "Service business owner",
-  },
-  {
-    quote:
-      "The JSON-LD work on our blog listicles got us Product rich results in Search Console. It validated first time, and the devs had nothing to undo.",
-    name: "SaaS website client",
-    title: "Marketing team",
-  },
-];
-
-export const companies = [
-  {
-    id: 1,
-    name: "cloudinary",
-    img: "/cloud.svg",
-    nameImg: "/cloudName.svg",
-  },
-  {
-    id: 2,
-    name: "appwrite",
-    img: "/app.svg",
-    nameImg: "/appName.svg",
-  },
-  {
-    id: 3,
-    name: "HOSTINGER",
-    img: "/host.svg",
-    nameImg: "/hostName.svg",
-  },
-  {
-    id: 4,
-    name: "stream",
-    img: "/s.svg",
-    nameImg: "/streamName.svg",
-  },
-  {
-    id: 5,
-    name: "docker.",
-    img: "/dock.svg",
-    nameImg: "/dockerName.svg",
+    desc: "Shipped one React Native codebase to both the App Store and Google Play.",
   },
 ];
 
 export const socialMedia = [
   {
     id: 1,
-    img: "/git.svg",
     name: "GitHub",
     link: "https://github.com/BhuwanChhimal",
   },
   {
     id: 2,
-    img: "/link.svg",
     name: "LinkedIn",
     link: "https://www.linkedin.com/in/bhuwan-chhimal-552872261/",
   },

@@ -6,9 +6,9 @@ import { seoFaq } from "@/data";
 const inter = Inter({ subsets: ["latin"] });
 
 const SITE_URL = "https://bhuwanchhimal.netlify.app";
-const TITLE = "Bhuwan Chhimal | Technical SEO & Full Stack Developer";
+const TITLE = "Bhuwan Chhimal | Technical SEO Specialist";
 const DESCRIPTION =
-  "Technical SEO specialist and full stack web developer from Nepal. Crawl and indexation diagnostics, JSON-LD schema, Core Web Vitals, and builds on WordPress, Shopify, Webflow, Squarespace and BigCommerce.";
+  "Technical SEO specialist: crawl and indexation diagnostics, JSON-LD schema and Core Web Vitals — implemented directly on WordPress, Shopify, Webflow and Squarespace.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -18,17 +18,17 @@ export const metadata: Metadata = {
   },
   description: DESCRIPTION,
   keywords: [
-    "technical SEO",
-    "technical SEO specialist Nepal",
+    "technical SEO specialist",
+    "technical SEO Nepal",
     "crawl budget",
     "indexation",
     "structured data",
-    "JSON-LD",
+    "JSON-LD schema",
     "Core Web Vitals",
-    "Next.js developer",
-    "WordPress developer",
+    "WordPress SEO",
     "Shopify SEO",
     "Webflow SEO",
+    "SEO audit",
     "Bhuwan Chhimal",
   ],
   authors: [{ name: "Bhuwan Chhimal", url: SITE_URL }],
@@ -69,7 +69,9 @@ export default function RootLayout({
         "@type": "Person",
         "@id": `${SITE_URL}/#person`,
         name: "Bhuwan Chhimal",
-        jobTitle: "Technical SEO Executive & Full Stack Developer",
+        jobTitle: "Technical SEO Executive",
+        description:
+          "Technical SEO specialist who diagnoses crawl, indexation, structured data and Core Web Vitals problems, and implements the fixes directly.",
         worksFor: {
           "@type": "Organization",
           "@id": `${SITE_URL}/#organization`,
@@ -82,13 +84,14 @@ export default function RootLayout({
           "Structured Data",
           "JSON-LD",
           "Core Web Vitals",
+          "Search Console",
+          "Screaming Frog",
           "WordPress",
           "Shopify",
           "Webflow",
           "Squarespace",
-          "BigCommerce",
-          "Next.js",
-          "React",
+          "GA4",
+          "Google Tag Manager",
         ],
         url: `${SITE_URL}/`,
         sameAs: [
@@ -105,13 +108,8 @@ export default function RootLayout({
         "@type": "WebSite",
         "@id": `${SITE_URL}/#website`,
         url: `${SITE_URL}/`,
-        name: "Bhuwan Chhimal | Portfolio",
+        name: "Bhuwan Chhimal | Technical SEO Specialist",
         publisher: { "@id": `${SITE_URL}/#person` },
-        potentialAction: {
-          "@type": "SearchAction",
-          target: `${SITE_URL}/?q={search_query}`,
-          "query-input": "required name=search_query",
-        },
       },
       {
         "@type": "ProfilePage",

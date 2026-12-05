@@ -11,10 +11,10 @@ const Grid = () => {
       <div className="mx-auto max-w-7xl px-5 sm:px-10">
         <div className="mb-14 text-center">
           <p className="section-kicker">About</p>
-          <h2 className="section-title mt-2">Developer and SEO, in one pair of hands</h2>
+          <h2 className="section-title mt-2">The technical side of SEO, handled end to end</h2>
           <p className="section-subtitle">
-            I build the site and fix the search problems behind it. Most
-            projects end up needing both.
+            I find what&apos;s capping your visibility and ship the fix — not
+            just a list of recommendations.
           </p>
         </div>
 

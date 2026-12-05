@@ -1,25 +1,6 @@
-"use client";
-
-import React, { useState } from "react";
-import { FaCheck } from "react-icons/fa";
-import { BiLoaderAlt } from "react-icons/bi";
-import { FiArrowDownRight, FiDownload } from "react-icons/fi";
+import { FiArrowDownRight, FiMail } from "react-icons/fi";
 
 const Hero = () => {
-  const resumeUrl =
-    "https://drive.google.com/uc?export=download&id=1aa4aTCEkjFFywWTKf660yIHM7EBeJr-r";
-  const [downloaded, setDownloaded] = useState(false);
-  const [isDownloading, setIsDownloading] = useState(false);
-
-  const handleResumeDownload = () => {
-    setIsDownloading(true);
-    setTimeout(() => {
-      setIsDownloading(false);
-      setDownloaded(true);
-      setTimeout(() => setDownloaded(false), 6000);
-    }, 3500);
-  };
-
   return (
     <section
       id="hero"
@@ -51,48 +32,36 @@ const Hero = () => {
         </h1>
 
         <p className="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-muted-foreground md:text-xl">
-          I&apos;m Bhuwan, a technical SEO and web developer from Nepal. I fix
-          crawl budget, indexation, structured data and Core Web Vitals. I build
-          on WordPress, Shopify, Webflow, Squarespace and BigCommerce, or
-          Next.js when the site needs something custom.
+          I&apos;m Bhuwan, a technical SEO specialist from Nepal. I diagnose
+          crawl budget, indexation, structured data and Core Web Vitals
+          problems — and because I read and write code, I implement the fix
+          myself instead of leaving you a PDF of tickets.
         </p>
 
         <div className="mt-10 flex flex-col items-center justify-center gap-3 sm:flex-row">
           <a
-            href="#work"
+            href="#seo"
             className="group inline-flex w-full items-center justify-center gap-2 rounded-xl bg-accent px-7 py-3.5 text-sm font-medium text-accent-foreground shadow-sm transition-all duration-200 hover:bg-accent/90 hover:shadow-md sm:w-auto"
           >
-            See my work
+            See the work
             <FiArrowDownRight
               size={16}
               className="transition-transform group-hover:translate-x-0.5 group-hover:translate-y-0.5"
             />
           </a>
           <a
-            href={resumeUrl}
-            download
-            onClick={handleResumeDownload}
+            href="mailto:bhuwanchhimal@gmail.com?subject=Technical%20SEO%20audit"
             className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-border bg-white px-7 py-3.5 text-sm font-medium text-foreground transition-colors duration-200 hover:border-accent/40 hover:bg-accent/5 sm:w-auto"
           >
-            {downloaded ? (
-              <FaCheck size={15} />
-            ) : isDownloading ? (
-              <BiLoaderAlt size={16} className="animate-spin" />
-            ) : (
-              <FiDownload size={16} />
-            )}
-            {downloaded
-              ? "Downloaded"
-              : isDownloading
-                ? "Downloading..."
-                : "My Resume"}
+            <FiMail size={16} />
+            Get an audit
           </a>
         </div>
 
         <div className="mx-auto mt-14 flex max-w-2xl flex-wrap items-center justify-center gap-x-7 gap-y-3 text-sm text-muted-foreground">
           <span>
             <strong className="font-semibold text-foreground">22</strong>{" "}
-            projects shipped
+            projects as technical owner
           </span>
           <span className="hidden h-4 w-px bg-border sm:block" />
           <span>
@@ -106,7 +75,7 @@ const Hero = () => {
           </span>
           <span className="hidden h-4 w-px bg-border sm:block" />
           <span>
-            <strong className="font-semibold text-foreground">3</strong>{" "}
+            <strong className="font-semibold text-foreground">5</strong>{" "}
             platforms
           </span>
         </div>
