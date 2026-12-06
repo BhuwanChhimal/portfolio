@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useRef } from "react";
+import { useEffect, useState, useRef } from "react";
 import {
   motion,
   AnimatePresence,
@@ -354,7 +354,67 @@ export function SearchSystem() {
   const ref = useRef<HTMLDivElement>(null);
   const [expandedId, setExpandedId] = useState<string | null>(null);
   const [rotation, setRotation] = useState(0);
+  const [isMobile, setIsMobile] = useState(false);
   const detail = expandedId ? nodeDetails[expandedId] : null;
+
+  useEffect(() => {
+    const query = window.matchMedia("(max-width: 1023px)");
+    const update = () => setIsMobile(query.matches);
+    update();
+    query.addEventListener("change", update);
+    return () => query.removeEventListener("change", update);
+  }, []);
+
+  // On desktop the active leaf faces right, next to the panel. On mobile the
+  // panel sits below, so the leaf faces down instead.
+  useEffect(() => {
+    const target = expandedId
+      ? (isMobile ? 90 : 0) - nodeAngle(expandedId)
+      : 0;
+    setRotation((current) => shortestRotation(current, target));
+  }, [expandedId, isMobile]);
+
+  // On mobile the panel opens below the fold, so wait for the layout to
+  // settle and then smoothly scroll the activated panel into view.
+  useEffect(() => {
+    if (!isMobile || !expandedId) return;
+
+    let cancelled = false;
+    const startedAt = performance.now();
+    let lastTop: number | null = null;
+    let stableFrames = 0;
+
+    const step = () => {
+      if (cancelled) return;
+      const element = document.querySelector<HTMLElement>(
+        "#search-system aside"
+      );
+      if (!element) {
+        if (performance.now() - startedAt < 1500) requestAnimationFrame(step);
+        return;
+      }
+
+      const top = element.getBoundingClientRect().top;
+      stableFrames =
+        lastTop !== null && Math.abs(top - lastTop) < 0.5 ? stableFrames + 1 : 0;
+      lastTop = top;
+
+      const settled = stableFrames >= 3 || performance.now() - startedAt > 1200;
+      if (!settled) {
+        requestAnimationFrame(step);
+        return;
+      }
+
+      if (top > window.innerHeight - 120) {
+        element.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    };
+
+    requestAnimationFrame(step);
+    return () => {
+      cancelled = true;
+    };
+  }, [expandedId, isMobile]);
 
   const { scrollYProgress } = useScroll({
     target: ref,
@@ -370,16 +430,10 @@ export function SearchSystem() {
   const coreOpacity = useTransform(progress, [0, 0.25], [0.4, 1]);
 
   const select = (label: string) => {
-    const next = expandedId === label ? null : label;
-    setExpandedId(next);
-    const target = next ? -nodeAngle(next) : 0;
-    setRotation((current) => shortestRotation(current, target));
+    setExpandedId(expandedId === label ? null : label);
   };
 
-  const close = () => {
-    setExpandedId(null);
-    setRotation((current) => shortestRotation(current, 0));
-  };
+  const close = () => setExpandedId(null);
 
   return (
     <section
@@ -507,7 +561,7 @@ export function SearchSystem() {
                 animate={{ opacity: 1, x: 0 }}
                 exit={{ opacity: 0, x: 48 }}
                 transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
-                className="w-full max-w-[460px] lg:w-[400px] lg:flex-none"
+                className="w-full max-w-[460px] scroll-mt-24 lg:w-[400px] lg:flex-none"
               >
                 <DetailPanel detail={detail} onClose={close} />
               </motion.aside>
