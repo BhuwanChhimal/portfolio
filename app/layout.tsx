@@ -2,10 +2,10 @@ import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import "./globals.css";
 import { seoFaq } from "@/data";
+import { SITE_URL } from "@/data/site";
 
 const inter = Inter({ subsets: ["latin"] });
 
-const SITE_URL = "https://bhuwanchhimal.netlify.app";
 const TITLE = "Bhuwan Chhimal | Technical SEO Specialist";
 const DESCRIPTION =
   "Technical SEO specialist: crawl and indexation diagnostics, JSON-LD schema and Core Web Vitals — implemented directly on WordPress, Shopify, Webflow and Squarespace.";

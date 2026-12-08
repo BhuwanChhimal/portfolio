@@ -1,6 +1,6 @@
 # Bhuwan Chhimal — Technical SEO portfolio
 
-Live: https://bhuwanchhimal.netlify.app/
+Live: https://bhuwanchhimal.com.np/
 
 Personal portfolio for Bhuwan Chhimal, technical SEO specialist at [RankMeTop](https://rankmetop.com).
 Crawl and indexation diagnostics, JSON-LD structured data, Core Web Vitals — implemented

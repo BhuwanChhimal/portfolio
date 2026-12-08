@@ -1,4 +1,5 @@
 import { ImageResponse } from "next/og";
+import { SITE_URL } from "@/data/site";
 
 export const alt = "Bhuwan Chhimal — Technical SEO Specialist";
 export const size = { width: 1200, height: 630 };
@@ -80,7 +81,7 @@ export default function Image() {
             fontWeight: 600,
           }}
         >
-          bhuwanchhimal.netlify.app
+          {SITE_URL.replace(/^https?:\/\//, "")}
         </div>
       </div>
     ),

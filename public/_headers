@@ -1,0 +1,13 @@
+# Cloudflare Workers static asset headers.
+# Hashed build output is immutable; everything else revalidates.
+/_next/static/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# Next.js serves the generated OG image without a file extension, so
+# Cloudflare cannot infer its type from the path.
+/opengraph-image
+  Content-Type: image/png
+  Cache-Control: public, max-age=86400
+
+/*
+  X-Content-Type-Options: nosniff
