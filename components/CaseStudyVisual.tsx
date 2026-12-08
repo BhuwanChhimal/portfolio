@@ -144,7 +144,7 @@ export function CaseStudyVisual({ id }: { id: number }) {
       </div>
 
       <div className="mt-3 rounded-lg bg-accent/5 px-2.5 py-2 text-[9px] text-muted-foreground">
-        Before: <span className="font-medium text-rose-500">3.5s+</span> ·
+        Before: <span className="font-medium text-rose-700">3.5s+</span> ·
         After: <span className="font-medium text-emerald-700">2.3s</span>
       </div>
     </div>

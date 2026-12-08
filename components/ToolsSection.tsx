@@ -32,7 +32,7 @@ function Monogram({ name }: { name: string }) {
     .toUpperCase();
 
   return (
-    <span className="text-xs font-semibold text-slate-500">{letters}</span>
+    <span className="text-xs font-semibold text-slate-600">{letters}</span>
   );
 }
 
@@ -75,7 +75,7 @@ export function ToolsSection() {
                     <FiTerminal
                       size={20}
                       aria-hidden
-                      className="text-slate-500"
+                      className="text-slate-600"
                     />
                   ) : (
                     <Monogram name={tool.name} />

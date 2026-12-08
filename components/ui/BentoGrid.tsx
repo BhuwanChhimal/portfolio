@@ -123,7 +123,7 @@ export const BentoGridItem = ({
             <p
               className={cn(
                 "text-sm leading-relaxed",
-                accent ? "text-white/80" : "text-muted-foreground"
+                accent ? "text-white/90" : "text-muted-foreground"
               )}
             >
               {description}

@@ -265,7 +265,7 @@ function Node({
           <p
             className={cn(
               "mt-1.5 text-[10px] leading-snug",
-              isExpanded ? "text-white/85" : "text-muted-foreground"
+              isExpanded ? "text-white/90" : "text-muted-foreground"
             )}
           >
             {node.sub}
